@@ -34,11 +34,11 @@ export default function Home() {
               <p className="text-lead">
                 Від дослідження конкурентів і вайєрфреймів до UI і передачі в розробку
               </p>
-              <div className="flex flex-wrap gap-4">
-                <Button href="#cases" size="lg">
+              <div className="grid grid-cols-1 gap-4 md:flex md:flex-wrap">
+                <Button href="#cases" size="lg" className="w-full md:w-auto">
                   Дивитись роботи
                 </Button>
-                <Button href="#contact" variant="secondary" size="lg">
+                <Button href="#contact" variant="secondary" size="lg" className="w-full md:w-auto">
                   Написати
                 </Button>
               </div>
