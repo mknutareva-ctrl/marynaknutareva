@@ -102,4 +102,5 @@
 ## Посилання
 
 - План сайту: `docs/plan-saitu-portfolio.html`
+- Опис головної сторінки (блоки, тексти, поведінка на 375/768/1024/1440): `docs/homepage.md`
 - Storybook: `npm run storybook`, http://localhost:6006. Історії `Components/*` лежать поруч із компонентами, токени на сторінці `Foundations/Tokens` (`src/stories/Tokens.mdx`), конфіг у `.storybook/`.
