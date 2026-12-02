@@ -39,7 +39,7 @@ export function Header({ name, items, active, language = "UA" }: HeaderProps) {
           </Link>
         </div>
         <Navigation items={items} active={active} />
-        <div className="flex md:flex-1 md:justify-end">
+        <div className="flex lg:flex-1 lg:justify-end">
           <ul aria-label="Мова" className="flex items-center gap-2">
             {languages.map((item) => {
               const current = item.code === language;

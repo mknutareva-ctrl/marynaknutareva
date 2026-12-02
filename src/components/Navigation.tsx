@@ -28,12 +28,12 @@ const linkDefault = "text-ink";
 const linkActive = "text-accent underline underline-offset-4";
 
 // Вузький екран: список лежить поверх контенту (absolute) і не зсуває сторінку.
-// Від md: звичайний ряд пунктів, кнопка меню прихована.
-const listClosed = "hidden md:flex";
+// Від lg (1024): звичайний ряд пунктів, кнопка меню прихована.
+const listClosed = "hidden lg:flex";
 const listOpen = "flex";
 const listBase =
   "absolute inset-x-0 top-full z-10 flex-col gap-2 border-b border-line bg-surface-header p-4 " +
-  "md:static md:flex-row md:gap-6 md:border-0 md:bg-transparent md:p-0";
+  "lg:static lg:flex-row lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0";
 
 /**
  * Навігація сайту: пункти меню в ряд, а на вузькому екрані меню згортається в кнопку.
@@ -58,7 +58,7 @@ export function Navigation({ items, active, label = "Головне меню" }:
 
   return (
     <nav aria-label={label} className="font-sans">
-      <div ref={buttonWrap} className="md:hidden">
+      <div ref={buttonWrap} className="lg:hidden">
         <Button
           variant="secondary"
           aria-expanded={open}
