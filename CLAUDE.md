@@ -41,6 +41,7 @@
 | Клас | Розмір | Жирність | Де |
 | --- | --- | --- | --- |
 | `text-display` | 64px | 500 | H1 |
+| `text-display-sm` | 48px | 500 | H1 на 1024–1279 (`lg:`), від 1280 `xl:text-display` |
 | `text-heading` | 36px | 600 | заголовок секції |
 | `text-title` | 20px | 600 | назва в картці |
 | `text-lead` | 20px | 400 | підзаголовок hero |

@@ -32,7 +32,7 @@ export default function Home() {
             <div className="flex flex-1 flex-col gap-16">
               <div className="flex flex-col items-start gap-6">
                 <RoleChip>UX/UI-дизайнерка</RoleChip>
-                <h1 className="text-heading lg:text-display">
+                <h1 className="text-heading lg:text-display-sm xl:text-display">
                   Проєктую структуру та дизайн сайтів для експертів і нішевих брендів
                 </h1>
               </div>
