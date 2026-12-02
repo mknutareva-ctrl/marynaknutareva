@@ -3,12 +3,17 @@ import portrait from "@/assets/hero-portrait.jpg";
 import { Button } from "@/components/Button";
 import { Header } from "@/components/Header";
 import { RoleChip } from "@/components/RoleChip";
+import { About } from "@/components/sections/About";
+import { Contact } from "@/components/sections/Contact";
+import { Footer } from "@/components/sections/Footer";
+import { Services } from "@/components/sections/Services";
+import { Works } from "@/components/sections/Works";
 
-// Сторінок «Роботи», «Про мене» тощо ще немає, тому пункти ведуть на якорі секцій.
+// Окремих сторінок ще немає, тому пункти ведуть на якорі секцій цієї сторінки.
 const navItems = [
-  { label: "Роботи", href: "#cases" },
+  { label: "Роботи", href: "#works" },
+  { label: "Послуги", href: "#services" },
   { label: "Про мене", href: "#about" },
-  { label: "Співпраця", href: "#cooperation" },
   { label: "Контакти", href: "#contact" },
 ];
 
@@ -16,8 +21,8 @@ export default function Home() {
   return (
     <>
       <Header name="Maryna Knutareva" items={navItems} />
-      <main>
-        <section className="relative overflow-hidden bg-canvas font-sans text-ink">
+      <main className="flex flex-col gap-section bg-canvas font-sans text-ink">
+        <section id="hero" className="relative overflow-hidden bg-canvas font-sans text-ink">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="absolute -top-16 -left-20 size-glow rounded-full bg-glow blur-glow" />
             <div className="absolute bottom-16 left-1/3 size-glow rounded-full bg-glow blur-glow" />
@@ -35,7 +40,7 @@ export default function Home() {
                 Від дослідження конкурентів і вайєрфреймів до UI і передачі в розробку
               </p>
               <div className="grid grid-cols-1 gap-4 md:flex md:flex-wrap">
-                <Button href="#cases" size="lg" className="w-full md:w-auto">
+                <Button href="#works" size="lg" className="w-full md:w-auto">
                   Дивитись роботи
                 </Button>
                 <Button href="#contact" variant="secondary" size="lg" className="w-full md:w-auto">
@@ -55,7 +60,12 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <Works />
+        <Services />
+        <About />
+        <Contact />
       </main>
+      <Footer />
     </>
   );
 }
