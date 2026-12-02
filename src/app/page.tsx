@@ -22,7 +22,7 @@ export default function Home() {
     <>
       <Header name="Maryna Knutareva" items={navItems} />
       <main className="flex flex-col gap-section bg-canvas font-sans text-ink">
-        <section id="hero" className="relative overflow-hidden px-4 md:px-page-x bg-canvas font-sans text-ink">
+        <section id="hero" className="relative overflow-hidden px-4 md:px-8 lg:px-page-x bg-canvas font-sans text-ink">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="absolute -top-16 -left-20 size-glow rounded-full bg-glow blur-glow" />
             <div className="absolute bottom-16 left-1/3 size-glow rounded-full bg-glow blur-glow" />
