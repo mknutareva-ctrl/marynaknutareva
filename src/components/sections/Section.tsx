@@ -14,7 +14,7 @@ type SectionProps = {
  */
 export function Section({ id, title, children }: SectionProps) {
   return (
-    <section id={id} className="scroll-mt-section px-4 md:px-8 xl:px-page-x">
+    <section id={id} className="scroll-mt-section px-4 md:px-page-x">
       <div className="mx-auto flex max-w-page flex-col gap-8">
         <h2 className="text-heading">{title}</h2>
         {children}
