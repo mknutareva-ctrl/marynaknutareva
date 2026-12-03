@@ -56,6 +56,8 @@ type ButtonAsLink = Appearance &
   Pick<ComponentProps<"a">, "className" | "children" | "aria-label"> & {
     /** Якщо задано, замість `<button>` рендериться посилання (`<a>`): для переходів на сторінку чи якір. */
     href: string;
+    /** Відкриває посилання в новій вкладці (`target="_blank"`, `rel="noopener noreferrer"`): для зовнішніх адрес. */
+    newTab?: boolean;
     // Посилання не має стану «вимкнено» і не приймає обробників кнопки: TypeScript це забороняє.
     disabled?: never;
     disabledReason?: never;
@@ -80,12 +82,18 @@ function ButtonLink({
   size = "md",
   className,
   href,
+  newTab = false,
   children,
   ...rest
 }: ButtonAsLink) {
   const classes = buttonClasses(variant, size, className);
   return (
-    <Link href={href} aria-label={rest["aria-label"]} className={classes}>
+    <Link
+      href={href}
+      aria-label={rest["aria-label"]}
+      className={classes}
+      {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}
+    >
       {children}
     </Link>
   );

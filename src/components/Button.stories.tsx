@@ -20,8 +20,9 @@ const meta = {
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | текст пояснення | немає |
 | \`href\` | адреса сторінки чи якоря (\`#cases\`) | немає: тоді це \`<button>\` |
+| \`newTab\` | \`true\`, \`false\` (лише з \`href\`) | \`false\` |
 
-З \`href\` кнопка стає посиланням з тим самим виглядом. Для посилання \`disabled\`, \`disabledReason\`, \`onClick\` і \`type\` не приймаються: TypeScript покаже помилку.
+З \`href\` кнопка стає посиланням з тим самим виглядом. З \`newTab\` посилання відкривається в новій вкладці (\`target="_blank"\`, \`rel="noopener noreferrer"\`): для зовнішніх адрес, як Telegram чи LinkedIn. Для посилання \`disabled\`, \`disabledReason\`, \`onClick\` і \`type\` не приймаються: TypeScript покаже помилку.
 
 Решта атрибутів \`<button>\` (\`type\`, \`onClick\`, \`aria-*\`) проходять як є.
 
@@ -45,6 +46,7 @@ import { Button } from "@/components/Button";
 <Button variant="secondary" size="lg">Дивитись роботи</Button>
 <Button href="#cases" size="lg">Дивитись роботи</Button>
 <Button href="#about" variant="link">Детальніше про мене →</Button>
+<Button href="https://t.me/name" variant="link" newTab>Telegram</Button>
 <Button disabled disabledReason="Заповніть усі поля форми">Надіслати</Button>
 \`\`\`
 `,
