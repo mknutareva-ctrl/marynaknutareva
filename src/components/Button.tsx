@@ -4,22 +4,40 @@ import Link from "next/link";
 import { useId, type ComponentProps, type MouseEvent } from "react";
 
 const base =
-  "inline-flex items-center justify-center rounded-control border font-sans shadow-control transition-colors " +
+  "inline-flex items-center justify-center rounded-control font-sans transition-colors " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
 
 const variants = {
-  primary: "border-accent bg-accent text-surface not-aria-disabled:hover:bg-ink",
-  secondary: "border-line bg-surface text-ink not-aria-disabled:hover:bg-line",
+  primary: "border border-accent bg-accent text-surface shadow-control not-aria-disabled:hover:bg-ink",
+  secondary: "border border-line bg-surface text-ink shadow-control not-aria-disabled:hover:bg-line",
+  // Текстове посилання без заливки, межі й тіні: підкреслюється при hover.
+  link: "text-accent underline-offset-4 not-aria-disabled:hover:underline",
 } as const;
 
 const sizes = {
-  md: "px-6 py-3 text-nav",
-  lg: "px-8 py-4 text-button",
+  md: "text-nav",
+  lg: "text-button",
 } as const;
 
+// Заливні варіанти мають внутрішні відступи, `link` — ні.
+const paddings = {
+  md: "px-6 py-3",
+  lg: "px-8 py-4",
+} as const;
+
+function buttonClasses(
+  variant: keyof typeof variants,
+  size: keyof typeof sizes,
+  className?: string,
+) {
+  return [base, variants[variant], variant === "link" ? "" : paddings[size], sizes[size], className]
+    .filter(Boolean)
+    .join(" ");
+}
+
 type Appearance = {
-  /** Вигляд кнопки: `primary` — на кольорі accent, `secondary` — із заливкою surface і межею line. */
+  /** Вигляд кнопки: `primary` — на кольорі accent, `secondary` — із заливкою surface і межею line, `link` — текст без заливки. */
   variant?: keyof typeof variants;
   /** Розмір: `md` — звичайний, `lg` — великий. */
   size?: keyof typeof sizes;
@@ -65,7 +83,7 @@ function ButtonLink({
   children,
   ...rest
 }: ButtonAsLink) {
-  const classes = [base, variants[variant], sizes[size], className].filter(Boolean).join(" ");
+  const classes = buttonClasses(variant, size, className);
   return (
     <Link href={href} aria-label={rest["aria-label"]} className={classes}>
       {children}
@@ -86,7 +104,7 @@ function ButtonElement({
 }: ButtonAsButton) {
   const reasonId = useId();
   const showReason = disabled && Boolean(disabledReason);
-  const classes = [base, variants[variant], sizes[size], className].filter(Boolean).join(" ");
+  const classes = buttonClasses(variant, size, className);
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     if (disabled) {

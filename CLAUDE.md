@@ -65,7 +65,7 @@
 
 | Компонент | Варіанти й пропси | Стани |
 | --- | --- | --- |
-| `Button` | `variant`: `primary` / `secondary`; `size`: `md` / `lg`; з `href` це посилання (`next/link`) | hover, focus, disabled (`disabled` + `disabledReason`) |
+| `Button` | `variant`: `primary` / `secondary` / `link` (текст без заливки, стрілку `→` додають у текст); `size`: `md` / `lg`; з `href` це посилання (`next/link`) | hover, focus, disabled (`disabled` + `disabledReason`) |
 | `FormField` | `label` (обов'язковий), `error`, решта пропсів `<input>` | hover, focus, disabled, error |
 | `WorkCard` | `brand`, `title`, `description`, `href`, `image`, необов'язкові `status`, `imageAlt` | hover, focus (уся картка є посиланням) |
 | `Navigation` | `items`, `active`, `label`; на вузькому екрані згортається в кнопку «Меню», Esc закриває | hover, focus, active (`aria-current="page"`) |
