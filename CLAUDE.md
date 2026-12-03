@@ -53,7 +53,7 @@
 ## Відступи, радіуси й пропорції
 
 - **Відступи в компонентах:** кроки Tailwind 2, 3, 4, 6, 8 = 8, 12, 16, 24, 32 px (`p-4`, `gap-2`, `px-6 py-3`). Власні значення відступів не оголошуємо.
-- **Лише для сторінок:** `max-w-page` (1296px), `py-section` (96px), `px-page-x` / `py-page-x` (72px), `size-glow` (384px, коло світіння).
+- **Лише для сторінок:** `max-w-page` (1296px), `py-section` (96px), `px-page-x` / `py-page-x` (72px), `size-glow` (коло світіння: 384px від 1440, нижче пропорційно ширині екрана), `size-glow-sm` (менше коло для карток: 192px від 1440, так само пропорційно); розмиття `blur-glow` теж зменшується пропорційно.
 - **Радіуси:** `rounded-control` (8px, кнопки й поля), `rounded-card` (16px, картки), `rounded-full` (круг, вбудоване).
 - **Тіні:** `shadow-chip`, `shadow-control` (кнопки), `shadow-card` (портрет у hero).
 - **Розмиття:** `blur-glow` (64px), `backdrop-blur-header` (12px).
@@ -71,6 +71,8 @@
 | `Navigation` | `items`, `active`, `label`; на вузькому екрані згортається в кнопку «Меню», Esc закриває | hover, focus, active (`aria-current="page"`) |
 | `Header` | `name`, `items`, `active`, `language` (`UA` / `EN`); логотип, навігація, перемикач мови | hover, focus, активна мова |
 | `RoleChip` | `children` (назва ролі) | не інтерактивний |
+| `ServiceCard` | `image`, `title`, `description`, необов'язковий `imageAlt` | не інтерактивний |
+| `ProcessNote` | `children` (короткий текст у акцентній картці) | не інтерактивний |
 
 Деталі:
 

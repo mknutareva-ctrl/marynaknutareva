@@ -68,7 +68,7 @@
 
 ## 4. Послуги (`services`)
 
-**Зміст:** заголовок «Послуги» ⚠. Чотири картки з номерами 1–4, під ними абзац про процес.
+**Зміст:** заголовок «Послуги» ⚠. Чотири картки з ілюстраціями (замість номерів 1–4), тексту під ними немає.
 
 | № | UA | EN |
 | --- | --- | --- |
@@ -77,10 +77,7 @@
 | 3 | Дизайн. Створюю UI-макети у Figma. За потреби роблю прототип у Figma. | Design. I create UI layouts in Figma. When needed, I also build a prototype in Figma. |
 | 4 | Адаптація. Адаптую макети під мобільні телефони та планшети. | Adaptation. I adapt the layouts for mobile phones and tablets. |
 
-Абзац про процес (під картками, шириною читабельного тексту):
-
-- **UA:** Починаємо з короткої онлайн-зустрічі, після неї ви заповнюєте бриф. Якщо є конкуренти і це потрібно для проєкту, аналізую їх, а за потреби складаю CJM. Далі розробляю вайрфрейми й узгоджую їх із вами. Потім створюю UI у Figma та адаптую макети під телефони й планшети. Прототип роблю за потреби. На заявку відповідаю впродовж одного робочого дня.
-- **EN:** We start with a short online call, then you fill in a brief. If competitors exist and the project needs it, I analyse them, and I build a CJM when needed. Next I design wireframes and agree them with you. Then I create the UI in Figma and adapt the layouts for phones and tablets. A prototype is made when needed. I reply to your enquiry within one business day.
+Абзацу про процес під картками немає: його прибрано, бо він дублював картки. Компонент `ProcessNote` лишається в системі без використання.
 
 **Поведінка:**
 
@@ -132,7 +129,7 @@
 | Хедер | `Header`, `Navigation`, `Button` | Відступ під липку шапку для якорів; активний пункт задається вручну |
 | Перший екран | `RoleChip`, `Button` lg, `next/image` | Окремий компонент hero (зараз зверстаний у `page.tsx`) |
 | Роботи | `WorkCard` | Обгортка секції й сітка; обкладинки для двох карток; посилання «Усі роботи» |
-| Послуги | Стилі картки, `text-title`, `text-body` | `ServiceCard` (номер, назва, опис); блок абзацу про процес |
+| Послуги | Стилі картки, `text-title`, `text-body` | `ServiceCard` (ілюстрація, назва, опис) |
 | Про мене | `text-body`, `text-heading` | Токен ширини читабельного тексту (`max-w-3xl` заборонений) |
 | Форма | `FormField`, `Button` | Багаторядкове поле (`textarea`); стани успіху й помилки відправки; обробник форми |
 | Футер | Токени, `text-nav` | `Footer` і `ContactLink` зі станами hover і focus |
