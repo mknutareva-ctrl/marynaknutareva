@@ -66,7 +66,7 @@
 | Компонент | Варіанти й пропси | Стани |
 | --- | --- | --- |
 | `Button` | `variant`: `primary` / `secondary` / `link` (текст без заливки, стрілку `→` додають у текст); `size`: `md` / `lg`; з `href` це посилання (`next/link`) | hover, focus, disabled (`disabled` + `disabledReason`) |
-| `FormField` | `label` (обов'язковий), `error`, решта пропсів `<input>` | hover, focus, disabled, error |
+| `FormField` | `label` (обов'язковий), `error` (перед текстом прихований префікс «Помилка:»), `id` (власний, id помилки `<id>-error`), `multiline` (+ `rows`, за замовчуванням 4) дає `<textarea>`, решта пропсів `<input>` / `<textarea>`, зокрема `autoComplete` | hover, focus, disabled, error |
 | `WorkCard` | `brand`, `title`, `description`, `href`, `image`, необов'язкові `status`, `imageAlt` | hover, focus (уся картка є посиланням) |
 | `Navigation` | `items`, `active`, `label`; на вузькому екрані згортається в кнопку «Меню», Esc закриває | hover, focus, active (`aria-current="page"`) |
 | `Header` | `name`, `items`, `active`, `language` (`UA` / `EN`); логотип, навігація, перемикач мови | hover, focus, активна мова |
@@ -100,7 +100,7 @@
 - Позиції кіл світіння в hero (`-top-16`, `-left-20`, `bottom-16`, `top-16`, `left-1/3`): декоративне позиціонування поза набором 8–32 px.
 - Логотип `h-10` (40px) у шапці й `gap-16` (64px) між блоками тексту в hero.
 - Посилання-логотип у шапці без hover: лише focus.
-- Службові утиліти поза `@theme`: `z-10`, `z-20`, `opacity-50`, `bg-surface-header/80`, `outline-2 outline-offset-2`, `underline-offset-4`.
+- Службові утиліти поза `@theme`: `z-10`, `z-20`, `opacity-50`, `bg-surface-header/80`, `outline-2 outline-offset-2`, `underline-offset-4`, `sr-only` (візуально прихований текст для скрінрідера, префікс «Помилка:» у `FormField`), `resize-y` (розтягування багаторядкового поля).
 - Відступи поза набором нічим не блокуються (Tailwind 4 це не дозволяє): правило тримається на цьому файлі й аудиті, лінтера немає.
 - Перемикач «EN» веде на `/en`: поки це сторінка-заглушка «English version is coming soon» (`src/app/en/page.tsx`). Коли зʼявиться англійська версія, заглушку замінити справжнім вмістом.
 

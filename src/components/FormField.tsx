@@ -1,13 +1,29 @@
 import { useId, type ComponentProps } from "react";
 
-export type FormFieldProps = Omit<ComponentProps<"input">, "id"> & {
+type FormFieldCommon = {
   /** Підпис над полем. Обов'язковий: кожне поле має назву. */
   label: string;
-  /** Текст помилки. Якщо він є, поле переходить у стан помилки: межа danger, іконка й текст під полем. */
+  /** Текст помилки. Якщо він є, поле переходить у стан помилки: межа danger, іконка й текст під полем. Перед текстом є прихований префікс «Помилка:» для скрінрідера. */
   error?: string;
-  /** Власний id поля; без нього генерується автоматично. */
+  /** Власний id поля (наприклад, для посилань зі зведення помилок); без нього генерується автоматично. Id помилки це `<id>-error`. */
   id?: string;
 };
+
+/** Однорядкове поле. Усі атрибути `<input>` проходять як є, зокрема `autoComplete`. */
+type FormFieldInputProps = FormFieldCommon &
+  Omit<ComponentProps<"input">, "id"> & {
+    /** `true` дає багаторядкове поле (`<textarea>`) для повідомлення. */
+    multiline?: false;
+  };
+
+/** Багаторядкове поле. Усі атрибути `<textarea>` проходять як є, зокрема `rows` і `autoComplete`. */
+type FormFieldTextareaProps = FormFieldCommon &
+  Omit<ComponentProps<"textarea">, "id"> & {
+    /** `true` дає багаторядкове поле (`<textarea>`) для повідомлення. */
+    multiline: true;
+  };
+
+export type FormFieldProps = FormFieldInputProps | FormFieldTextareaProps;
 
 const input =
   "w-full rounded-control border bg-surface px-4 py-3 font-sans text-body text-ink " +
@@ -21,7 +37,8 @@ const input =
  * Текстове поле форми з підписом над ним і станом помилки.
  * Помилка зв'язана з полем через `aria-describedby`, а не лише кольором: є іконка й текст.
  */
-export function FormField({ label, error, id, className, disabled, ...rest }: FormFieldProps) {
+export function FormField(props: FormFieldProps) {
+  const { label, error, id, className, multiline, ...rest } = props;
   const autoId = useId();
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
@@ -31,14 +48,24 @@ export function FormField({ label, error, id, className, disabled, ...rest }: Fo
       <label htmlFor={fieldId} className="text-body text-ink">
         {label}
       </label>
-      <input
-        {...rest}
-        id={fieldId}
-        disabled={disabled}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : rest["aria-describedby"]}
-        className={[input, className].filter(Boolean).join(" ")}
-      />
+      {multiline ? (
+        <textarea
+          rows={4}
+          {...(rest as ComponentProps<"textarea">)}
+          id={fieldId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : rest["aria-describedby"]}
+          className={[input, "resize-y", className].filter(Boolean).join(" ")}
+        />
+      ) : (
+        <input
+          {...(rest as ComponentProps<"input">)}
+          id={fieldId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : rest["aria-describedby"]}
+          className={[input, className].filter(Boolean).join(" ")}
+        />
+      )}
       {error && (
         <p id={errorId} className="flex items-start gap-2 text-caption text-danger">
           <svg
@@ -54,7 +81,10 @@ export function FormField({ label, error, id, className, disabled, ...rest }: Fo
             <path d="M8 4.5v4" />
             <path d="M8 11.25h.01" />
           </svg>
-          <span>{error}</span>
+          <span>
+            <span className="sr-only">Помилка: </span>
+            {error}
+          </span>
         </p>
       )}
     </div>
