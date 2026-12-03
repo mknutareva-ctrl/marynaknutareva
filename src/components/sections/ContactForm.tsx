@@ -47,7 +47,7 @@ export function ContactForm() {
     <div>
       <div role="status">
         {state.status === "success" && (
-          <p className="rounded-card border border-line bg-surface p-6 text-body">
+          <p className="text-body">
             {contactTexts.success}
           </p>
         )}
