@@ -36,7 +36,7 @@ const services = [
  */
 export function Services() {
   return (
-    <Section id="services" title="Послуги" chip="Як я працюю">
+    <Section id="services" title="Послуги" subtitle="Як я працюю">
       <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {services.map((service) => (
           <li key={service.title}>
