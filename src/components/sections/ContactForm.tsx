@@ -85,6 +85,7 @@ export function ContactForm() {
             name="name"
             label={contactTexts.nameLabel}
             autoComplete="name"
+            placeholder={contactTexts.namePlaceholder}
             defaultValue={state.values.name}
             error={state.errors.name}
             className="scroll-mt-section"
@@ -95,6 +96,7 @@ export function ContactForm() {
             type="email"
             label={contactTexts.emailLabel}
             autoComplete="email"
+            placeholder={contactTexts.emailPlaceholder}
             defaultValue={state.values.email}
             error={state.errors.email}
             className="scroll-mt-section"
@@ -108,6 +110,7 @@ export function ContactForm() {
               defaultValue={state.values.message}
               error={state.errors.message}
               aria-describedby={`${ids.message}-hint`}
+              placeholder={contactTexts.messagePlaceholder}
               className="scroll-mt-section"
             />
             {!state.errors.message && (
