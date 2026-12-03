@@ -26,9 +26,11 @@ const fieldOrder = ["name", "email", "message"] as const;
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContact, initialContactState);
   const summaryRef = useRef<HTMLElement>(null);
+  const failureRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     if (state.status === "error") summaryRef.current?.focus();
+    if (state.status === "failed") failureRef.current?.focus();
   }, [state]);
 
   const errorFields = fieldOrder.filter((field) => state.errors[field]);
@@ -54,6 +56,17 @@ export function ContactForm() {
       </div>
       {state.status !== "success" && (
         <form action={formAction} onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+          {state.status === "failed" && (
+            <p
+              ref={failureRef}
+              role="alert"
+              tabIndex={-1}
+              className="rounded-card border border-danger bg-surface p-6 text-body text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              {contactTexts.sendFailure}
+            </p>
+          )}
+
           {errorFields.length > 0 && (
             <section
               ref={summaryRef}

@@ -12,6 +12,8 @@ export const contactTexts = {
   responseTime: "Відповім протягом 1 робочого дня",
   summaryTitle: "Перевірте форму",
   success: "Повідомлення надіслано. Відповім на вашу електронну пошту протягом 1 робочого дня.",
+  sendFailure:
+    "Повідомлення не надіслано через збій. Спробуйте ще раз або напишіть на m.knutareva@gmail.com",
   honeypotLabel: "Не заповнюйте це поле",
   errors: {
     nameEmpty: "Введіть ім’я",
@@ -31,7 +33,8 @@ export type ContactValues = { name: string; email: string; message: string };
 export type ContactErrors = Partial<Record<keyof ContactValues, string>>;
 
 export type ContactState = {
-  status: "idle" | "error" | "success";
+  /** `failed`: поля пройшли перевірку, але лист не надіслано (збій Resend, немає ключа). */
+  status: "idle" | "error" | "failed" | "success";
   errors: ContactErrors;
   /** Введене користувачем: повертається з сервера, щоб React 19 не стирав поля після дії. */
   values: ContactValues;
