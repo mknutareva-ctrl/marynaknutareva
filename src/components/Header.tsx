@@ -37,7 +37,7 @@ export function Header({ name, items, active, language = "UA" }: HeaderProps) {
       <div className="flex items-center gap-2 px-4 py-3 md:px-8 lg:px-page-x md:py-4">
         <div className="flex flex-1 justify-start">
           <Link href={english ? "/en" : "/"} className={`block rounded-control ${focus}`}>
-            <Image src={logo} alt={name} priority className="h-8 w-auto md:h-10" />
+            <Image src={logo} alt={name} priority className="h-8 w-auto md:h-10 lg:h-8 xl:h-10" />
           </Link>
         </div>
         <Navigation
