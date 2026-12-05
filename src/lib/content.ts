@@ -22,12 +22,12 @@ export type Content = {
 /** Тексти сторінки за мовою. UA дослівно з `docs/homepage.md`; EN: Послуги й «Про мене» з опису, решта за чернеткою, яку Марина погодила. */
 export const content: Record<Locale, Content> = {
   uk: {
-    // Окремих сторінок ще немає, тому пункти ведуть на якорі секцій цієї сторінки.
+    // Окремих сторінок ще немає, тому пункти ведуть на якорі секцій головної; початковий / робить їх робочими з будь-якої сторінки.
     navItems: [
-      { label: "Роботи", href: "#works" },
-      { label: "Послуги", href: "#services" },
-      { label: "Про мене", href: "#about" },
-      { label: "Контакти", href: "#contact" },
+      { label: "Роботи", href: "/#works" },
+      { label: "Послуги", href: "/#services" },
+      { label: "Про мене", href: "/#about" },
+      { label: "Контакти", href: "/#contact" },
     ],
     hero: {
       role: "UX/UI-дизайнерка",
@@ -77,10 +77,10 @@ export const content: Record<Locale, Content> = {
   },
   en: {
     navItems: [
-      { label: "Work", href: "#works" },
-      { label: "Services", href: "#services" },
-      { label: "About", href: "#about" },
-      { label: "Contact", href: "#contact" },
+      { label: "Work", href: "/en#works" },
+      { label: "Services", href: "/en#services" },
+      { label: "About", href: "/en#about" },
+      { label: "Contact", href: "/en#contact" },
     ],
     hero: {
       role: "UX/UI designer",
