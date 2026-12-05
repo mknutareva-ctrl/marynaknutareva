@@ -1,3 +1,4 @@
+import { content, type Locale } from "@/lib/content";
 import { ContactForm } from "./ContactForm";
 
 /**
@@ -5,7 +6,8 @@ import { ContactForm } from "./ContactForm";
  * Від 1024 заголовок зліва, форма справа; нижче заголовок над формою, на 768 картка вужча.
  * Не використовує `Section`, бо той ставить заголовок над вмістом, а тут він у колонці.
  */
-export function Contact() {
+export function Contact({ locale = "uk" }: { locale?: Locale }) {
+  const text = content[locale].contact;
   return (
     <section id="contact" className="scroll-mt-section px-4 md:px-8 lg:px-page-x">
       <div className="mx-auto max-w-page">
@@ -17,12 +19,12 @@ export function Contact() {
           </div>
           <div className="relative flex flex-col gap-8 lg:flex-row">
             <div className="flex flex-col items-start gap-2 lg:w-1/3 lg:shrink-0">
-              <p className="text-caption text-accent uppercase">{"Зв'язок"}</p>
-              <h2 className="text-heading">Напишіть мені</h2>
-              <p className="text-body text-ink-muted">Відкрита до нових проєктів. Напишіть про вашу задачу</p>
+              <p className="text-caption text-accent uppercase">{text.subtitle}</p>
+              <h2 className="text-heading">{text.title}</h2>
+              <p className="text-body text-ink-muted">{text.intro}</p>
             </div>
             <div className="w-full lg:flex-1">
-              <ContactForm />
+              <ContactForm locale={locale} />
             </div>
           </div>
         </div>

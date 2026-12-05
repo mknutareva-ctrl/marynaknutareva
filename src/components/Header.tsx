@@ -28,19 +28,27 @@ const focus =
  * Шапка сайту: логотип, навігація і перемикач мови.
  * Прилипає до верху сторінки, фон напівпрозорий із розмиттям.
  * На вузькому екрані навігація згортається в кнопку, а меню відкривається на всю ширину шапки.
+ * З `language="EN"` службові тексти (меню, мова) англійською, а логотип веде на `/en`.
  */
 export function Header({ name, items, active, language = "UA" }: HeaderProps) {
+  const english = language === "EN";
   return (
     <header id="header" className="sticky top-0 z-20 border-b border-line bg-surface-header/80 font-sans backdrop-blur-header">
       <div className="flex items-center gap-2 px-4 py-3 md:px-8 lg:px-page-x md:py-4">
         <div className="flex flex-1 justify-start">
-          <Link href="/" className={`block rounded-control ${focus}`}>
+          <Link href={english ? "/en" : "/"} className={`block rounded-control ${focus}`}>
             <Image src={logo} alt={name} priority className="h-8 w-auto md:h-10" />
           </Link>
         </div>
-        <Navigation items={items} active={active} />
+        <Navigation
+          items={items}
+          active={active}
+          label={english ? "Main menu" : undefined}
+          menuLabel={english ? "Menu" : undefined}
+          closeLabel={english ? "Close" : undefined}
+        />
         <div className="flex lg:flex-1 lg:justify-end">
-          <ul aria-label="Мова" className="flex items-center gap-2">
+          <ul aria-label={english ? "Language" : "Мова"} className="flex items-center gap-2">
             {languages.map((item) => {
               const current = item.code === language;
               return (

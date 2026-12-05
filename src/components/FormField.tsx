@@ -5,6 +5,8 @@ type FormFieldCommon = {
   label: string;
   /** Текст помилки. Якщо він є, поле переходить у стан помилки: межа danger, іконка й текст під полем. Перед текстом є прихований префікс «Помилка:» для скрінрідера. */
   error?: string;
+  /** Прихований префікс перед текстом помилки для скрінрідера. За замовчуванням «Помилка:». */
+  errorPrefix?: string;
   /** Власний id поля (наприклад, для посилань зі зведення помилок); без нього генерується автоматично. Id помилки це `<id>-error`. */
   id?: string;
 };
@@ -38,7 +40,7 @@ const input =
  * Помилка зв'язана з полем через `aria-describedby`, а не лише кольором: є іконка й текст.
  */
 export function FormField(props: FormFieldProps) {
-  const { label, error, id, className, multiline, ...rest } = props;
+  const { label, error, errorPrefix = "Помилка:", id, className, multiline, ...rest } = props;
   const autoId = useId();
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
@@ -82,7 +84,7 @@ export function FormField(props: FormFieldProps) {
             <path d="M8 11.25h.01" />
           </svg>
           <span>
-            <span className="sr-only">Помилка: </span>
+            <span className="sr-only">{errorPrefix} </span>
             {error}
           </span>
         </p>

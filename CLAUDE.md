@@ -66,7 +66,7 @@
 | Компонент | Варіанти й пропси | Стани |
 | --- | --- | --- |
 | `Button` | `variant`: `primary` / `secondary` / `link` (текст без заливки, стрілку `→` додають у текст); `size`: `md` / `lg`; з `href` це посилання (`next/link`), з `newTab` воно відкривається в новій вкладці | hover, focus, disabled (`disabled` + `disabledReason`) |
-| `FormField` | `label` (обов'язковий), `error` (перед текстом прихований префікс «Помилка:»), `id` (власний, id помилки `<id>-error`), `multiline` (+ `rows`, за замовчуванням 4) дає `<textarea>`, решта пропсів `<input>` / `<textarea>`, зокрема `autoComplete` | hover, focus, disabled, error |
+| `FormField` | `label` (обов'язковий), `error` (перед текстом прихований префікс «Помилка:», інший текст через `errorPrefix`), `id` (власний, id помилки `<id>-error`), `multiline` (+ `rows`, за замовчуванням 4) дає `<textarea>`, решта пропсів `<input>` / `<textarea>`, зокрема `autoComplete` | hover, focus, disabled, error |
 | `WorkCard` | `brand`, `title`, `description`, `href`, `image`, необов'язкові `status`, `imageAlt` | hover, focus (уся картка є посиланням) |
 | `Navigation` | `items`, `active`, `label`; на вузькому екрані згортається в кнопку «Меню», Esc закриває | hover, focus, active (`aria-current="page"`) |
 | `Header` | `name`, `items`, `active`, `language` (`UA` / `EN`); логотип, навігація, перемикач мови | hover, focus, активна мова |
@@ -102,11 +102,11 @@
 - Посилання-логотип у шапці без hover: лише focus.
 - Службові утиліти поза `@theme`: `z-10`, `z-20`, `opacity-50`, `bg-surface-header/80`, `outline-2 outline-offset-2`, `underline-offset-4`, `sr-only` (візуально прихований текст для скрінрідера, префікс «Помилка:» у `FormField`, поле-пастка від ботів у формі заявки), `resize-y` (розтягування багаторядкового поля).
 - Відступи поза набором нічим не блокуються (Tailwind 4 це не дозволяє): правило тримається на цьому файлі й аудиті, лінтера немає.
-- Перемикач «EN» веде на `/en`: поки це сторінка-заглушка «English version is coming soon» (`src/app/en/page.tsx`). Коли зʼявиться англійська версія, заглушку замінити справжнім вмістом.
+- Двомовність: `/` (UA) і `/en` (EN) збирає один компонент `HomePage` (`src/components/sections/HomePage.tsx`) з тих самих секцій; кожна секція приймає `locale` (`uk` за замовчуванням). Тексти сторінки лежать у `src/lib/content.ts`, тексти форми в `src/lib/contact-form.ts`. EN для Послуг і «Про мене» дослівно з `docs/homepage.md`, решта EN-текстів складена як чернетка, яку Марина погодила; змінюючи текст, правити обидві мови. Секція «Роботи» поки лише із заголовком.
 
 ## Форма заявки
 
-- Серверна функція (Server Action) `submitContact` лежить у `src/app/contact/actions.ts`; тексти, типи й перевірка полів у `src/lib/contact-form.ts`, форма в `src/components/sections/ContactForm.tsx`.
+- Серверна функція (Server Action) `submitContact` лежить у `src/app/contact/actions.ts`; тексти (UA й EN), типи й перевірка полів у `src/lib/contact-form.ts`, мова приходить у дію прихованим полем `locale`, форма в `src/components/sections/ContactForm.tsx`.
 - Порядок: пастка для ботів, перевірка полів, лист. Лист надсилається через Resend (`resend.emails.send()`, клієнт створюється всередині функції): від `onboarding@resend.dev`, отримувач у `CONTACT_EMAIL`, `replyTo` — пошта відвідувача, текст простий (`text`).
 - Будь-який збій (немає ключа, виняток, `error` у відповіді Resend) обробляється однаково: статус `failed`, форма зберігає введене, над нею повідомлення про збій; помилка йде в `console.error` на сервері без ключа.
 - Ключ лежить у змінній `RESEND_API_KEY`, адреса отримувача в `CONTACT_EMAIL`: обидві в `.env.local` і в змінних середовища Vercel. Файли `.env*` у `.gitignore`.

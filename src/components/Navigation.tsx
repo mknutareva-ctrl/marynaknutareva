@@ -18,6 +18,10 @@ export type NavigationProps = {
   active?: string;
   /** Назва навігації для скрінрідерів. */
   label?: string;
+  /** Текст кнопки, що відкриває меню на вузькому екрані. */
+  menuLabel?: string;
+  /** Текст тієї самої кнопки, коли меню відкрите. */
+  closeLabel?: string;
 };
 
 const link =
@@ -40,7 +44,13 @@ const listBase =
  * Відкрите меню лежить поверх контенту й закривається клавішею Escape.
  * Панель меню прив’язується до найближчого предка з `position: relative` (у шапці це сама шапка).
  */
-export function Navigation({ items, active, label = "Головне меню" }: NavigationProps) {
+export function Navigation({
+  items,
+  active,
+  label = "Головне меню",
+  menuLabel = "Меню",
+  closeLabel = "Закрити",
+}: NavigationProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   const buttonWrap = useRef<HTMLDivElement>(null);
@@ -65,7 +75,7 @@ export function Navigation({ items, active, label = "Головне меню" }:
           aria-controls={listId}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? "Закрити" : "Меню"}
+          {open ? closeLabel : menuLabel}
         </Button>
       </div>
       <ul id={listId} className={`${listBase} ${open ? listOpen : listClosed}`}>

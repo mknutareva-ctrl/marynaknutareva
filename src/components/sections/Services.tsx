@@ -3,44 +3,24 @@ import design from "@/assets/service-design.webp";
 import research from "@/assets/service-research.webp";
 import wireframes from "@/assets/service-wireframes.webp";
 import { ServiceCard } from "@/components/ServiceCard";
+import { content, type Locale } from "@/lib/content";
 import { Section } from "./Section";
 
-const services = [
-  {
-    image: research,
-    title: "Дослідження",
-    description:
-      "Аналізую конкурентів, якщо вони є і це потрібно для проєкту. CJM складаю за потреби, не в кожному проєкті.",
-  },
-  {
-    image: wireframes,
-    title: "Структура та вайрфрейми",
-    description:
-      "Розробляю структуру сайту у вигляді вайрфреймів і узгоджую їх із вами до початку роботи над дизайном.",
-  },
-  {
-    image: design,
-    title: "Дизайн",
-    description: "Створюю UI-макети у Figma. За потреби роблю прототип у Figma.",
-  },
-  {
-    image: adaptation,
-    title: "Адаптація",
-    description: "Адаптую макети під мобільні телефони та планшети.",
-  },
-];
+// Ілюстрації за порядком карток; назви й описи беруться зі словника за мовою.
+const images = [research, wireframes, design, adaptation];
 
 /**
  * Секція «Послуги» (`#services`): чотири картки (одна колонка, від 1024 сітка 2×2).
  * Тексту під картками немає.
  */
-export function Services() {
+export function Services({ locale = "uk" }: { locale?: Locale }) {
+  const text = content[locale].services;
   return (
-    <Section id="services" title="Послуги" subtitle="Як я працюю">
+    <Section id="services" title={text.title} subtitle={text.subtitle}>
       <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {services.map((service) => (
-          <li key={service.title}>
-            <ServiceCard {...service} />
+        {text.items.map((service, index) => (
+          <li key={index}>
+            <ServiceCard image={images[index]} {...service} />
           </li>
         ))}
       </ul>

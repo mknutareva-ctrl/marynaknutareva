@@ -3,11 +3,13 @@
 import { Resend } from "resend";
 import {
   HONEYPOT_NAME,
+  LOCALE_FIELD,
   initialContactState,
   validateContact,
   type ContactState,
   type ContactValues,
 } from "@/lib/contact-form";
+import type { Locale } from "@/lib/content";
 
 function text(value: FormDataEntryValue | null): string {
   return typeof value === "string" ? value : "";
@@ -33,7 +35,9 @@ export async function submitContact(
     message: text(formData.get("message")),
   };
 
-  const errors = validateContact(values);
+  // Мова з прихованого поля; будь-що, крім «en», це UA. Лист власниці лишається українською.
+  const locale: Locale = text(formData.get(LOCALE_FIELD)) === "en" ? "en" : "uk";
+  const errors = validateContact(values, locale);
   if (Object.keys(errors).length > 0) {
     return { status: "error", errors, values };
   }

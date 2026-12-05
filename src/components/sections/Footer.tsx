@@ -7,6 +7,7 @@ import logo from "@/assets/logo.svg";
 import telegramIcon from "@/assets/icon-telegram.svg";
 import telegramIconInk from "@/assets/icon-telegram-ink.svg";
 import { Button } from "@/components/Button";
+import { content, type Locale } from "@/lib/content";
 
 // `icon` — колір accent, `iconHover` — той самий файл кольору ink: SVG через `next/image` не змінює колір класом.
 const contacts = [
@@ -21,7 +22,7 @@ const contacts = [
  * Іконка на hover міняє колір з accent на ink.
  * На 375 логотип і контакти по центру один під одним, від 768 в один рядок.
  */
-export function Footer() {
+export function Footer({ locale = "uk" }: { locale?: Locale }) {
   return (
     <footer
       id="footer"
@@ -30,7 +31,7 @@ export function Footer() {
       <div className="mx-auto max-w-page border-t border-line py-8">
         <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between">
           <Image src={logo} alt="Maryna Knutareva" className="h-8 w-auto" />
-          <nav aria-label="Контакти">
+          <nav aria-label={content[locale].footer.contactsLabel}>
             <ul className="flex items-center gap-2">
               {contacts.map((contact) => (
                 <li key={contact.label}>

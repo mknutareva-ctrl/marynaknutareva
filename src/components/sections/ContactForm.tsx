@@ -6,10 +6,12 @@ import { Button } from "@/components/Button";
 import { FormField } from "@/components/FormField";
 import {
   HONEYPOT_NAME,
+  LOCALE_FIELD,
   contactTexts,
   initialContactState,
   type ContactValues,
 } from "@/lib/contact-form";
+import type { Locale } from "@/lib/content";
 
 const ids = {
   name: "contact-name",
@@ -23,7 +25,8 @@ const fieldOrder = ["name", "email", "message"] as const;
  * Форма заявки: без `required` і без валідації браузера, помилки лише після натискання кнопки.
  * Зведення помилок над формою отримує фокус; після успіху форма зникає, а текст іде в `role="status"`.
  */
-export function ContactForm() {
+export function ContactForm({ locale = "uk" }: { locale?: Locale }) {
+  const texts = contactTexts[locale];
   const [state, formAction, pending] = useActionState(submitContact, initialContactState);
   const summaryRef = useRef<HTMLElement>(null);
   const failureRef = useRef<HTMLParagraphElement>(null);
@@ -50,7 +53,7 @@ export function ContactForm() {
       <div role="status">
         {state.status === "success" && (
           <p className="text-body">
-            {contactTexts.success}
+            {texts.success}
           </p>
         )}
       </div>
@@ -63,7 +66,7 @@ export function ContactForm() {
               tabIndex={-1}
               className="rounded-card border border-danger bg-surface p-6 text-body text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              {contactTexts.sendFailure}
+              {texts.sendFailure}
             </p>
           )}
 
@@ -75,7 +78,7 @@ export function ContactForm() {
               className="flex flex-col gap-2 rounded-card border border-danger bg-surface p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               <h3 id="contact-summary-title" className="text-title text-danger">
-                {contactTexts.summaryTitle}
+                {texts.summaryTitle}
               </h3>
               <ul className="flex flex-col gap-2">
                 {errorFields.map((field) => (
@@ -96,22 +99,24 @@ export function ContactForm() {
           <FormField
             id={ids.name}
             name="name"
-            label={contactTexts.nameLabel}
+            label={texts.nameLabel}
             autoComplete="name"
-            placeholder={contactTexts.namePlaceholder}
+            placeholder={texts.namePlaceholder}
             defaultValue={state.values.name}
             error={state.errors.name}
+            errorPrefix={texts.errorPrefix}
             className="scroll-mt-section"
           />
           <FormField
             id={ids.email}
             name="email"
             type="email"
-            label={contactTexts.emailLabel}
+            label={texts.emailLabel}
             autoComplete="email"
-            placeholder={contactTexts.emailPlaceholder}
+            placeholder={texts.emailPlaceholder}
             defaultValue={state.values.email}
             error={state.errors.email}
+            errorPrefix={texts.errorPrefix}
             className="scroll-mt-section"
           />
           <div className="flex flex-col gap-2">
@@ -119,33 +124,36 @@ export function ContactForm() {
               multiline
               id={ids.message}
               name="message"
-              label={contactTexts.messageLabel}
+              label={texts.messageLabel}
               defaultValue={state.values.message}
               error={state.errors.message}
+              errorPrefix={texts.errorPrefix}
               aria-describedby={`${ids.message}-hint`}
-              placeholder={contactTexts.messagePlaceholder}
+              placeholder={texts.messagePlaceholder}
               className="scroll-mt-section"
             />
             {!state.errors.message && (
               <p id={`${ids.message}-hint`} className="text-caption text-ink-muted">
-                {contactTexts.messageHint}
+                {texts.messageHint}
               </p>
             )}
           </div>
 
+          {/* Мова сторінки: за нею Server Action вибирає мову помилок. */}
+          <input type="hidden" name={LOCALE_FIELD} value={locale} />
           {/* Пастка для ботів: поза екраном, поза Tab, прихована від скрінрідерів. */}
           <div aria-hidden="true" className="sr-only">
             <label>
-              {contactTexts.honeypotLabel}
+              {texts.honeypotLabel}
               <input type="text" name={HONEYPOT_NAME} tabIndex={-1} autoComplete="off" />
             </label>
           </div>
 
           <div className="flex flex-col gap-2">
             <Button type="submit" size="lg" disabled={pending} className="w-full md:w-auto">
-              {pending ? contactTexts.submitPending : contactTexts.submit}
+              {pending ? texts.submitPending : texts.submit}
             </Button>
-            <p className="text-caption text-ink-muted">{contactTexts.responseTime}</p>
+            <p className="text-caption text-ink-muted">{texts.responseTime}</p>
           </div>
         </form>
       )}
