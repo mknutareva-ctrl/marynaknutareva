@@ -18,7 +18,7 @@ type AboutPageContent = {
 /** Тексти сторінки «Контакти», дослівно з `docs/contact.md`. Заголовок форми береться з `contact.title`. */
 type ContactPageContent = {
   intro: { subtitle: string; title: string; text: string; imageAlt: string };
-  channels: { title: string; telegram: string; email: string; linkedin: string };
+  channels: { title: string; telegram: string; linkedin: string; copyEmail: string; copied: string; copyFailed: string };
   guide: { title: string; intro: string; items: string[] };
   next: { title: string; text: string };
 };
@@ -182,7 +182,9 @@ export const content: Record<Locale, Content> = {
       channels: {
         title: "Канали зв'язку",
         telegram: "Швидкий спосіб почати розмову.",
-        email: "Якщо хочете одразу надіслати опис проєкту чи файли.",
+        copyEmail: "Скопіювати адресу пошти.",
+        copied: "Адресу скопійовано",
+        copyFailed: "Не вдалося скопіювати. Адреса:",
         linkedin: "Для професійного знайомства.",
       },
       guide: {
@@ -331,7 +333,9 @@ export const content: Record<Locale, Content> = {
       channels: {
         title: "Ways to reach me",
         telegram: "The quickest way to start a conversation.",
-        email: "If you'd like to send a project brief or files right away.",
+        copyEmail: "Copy email address.",
+        copied: "Address copied",
+        copyFailed: "Couldn't copy. The address:",
         linkedin: "For a professional introduction.",
       },
       guide: {
