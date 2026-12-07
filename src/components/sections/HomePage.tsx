@@ -7,7 +7,7 @@ import { Works } from "./Works";
 
 /**
  * Головна сторінка однією мовою: `/` (UA) і `/en` (EN) збираються з тих самих секцій.
- * Шапка, `<main>` і футер живуть у `src/app/layout.tsx` (`SiteShell`), тут лише секції.
+ * Шапка, `<main>` і футер живуть у `src/app/RootDocument.tsx` (`SiteShell`), тут лише секції.
  */
 export function HomePage({ locale }: { locale: Locale }) {
   return (

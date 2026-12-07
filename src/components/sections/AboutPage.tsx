@@ -9,7 +9,7 @@ import { GlowBackground } from "./GlowBackground";
 /**
  * Сторінка «Про мене» однією мовою: `/about` (UA) і `/en/about` (EN) збираються з тих самих секцій.
  * На фоні декоративні кола світіння, як у hero на головній; секції лежать поверх них.
- * Опис: `docs/about.md`. Шапка, `<main>` і футер живуть у `src/app/layout.tsx`.
+ * Опис: `docs/about.md`. Шапка, `<main>` і футер живуть у `src/app/RootDocument.tsx`.
  */
 export function AboutPage({ locale }: { locale: Locale }) {
   return (

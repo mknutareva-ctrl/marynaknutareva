@@ -9,7 +9,7 @@ import { GlowBackground } from "./GlowBackground";
 /**
  * Сторінка «Контакти» однією мовою: `/contact` (UA) і `/en/contact` (EN) збираються з тих самих секцій.
  * На фоні декоративні кола світіння (`GlowBackground`).
- * Опис: `docs/contact.md`. Шапка, `<main>` і футер живуть у `src/app/layout.tsx`.
+ * Опис: `docs/contact.md`. Шапка, `<main>` і футер живуть у `src/app/RootDocument.tsx`.
  */
 export function ContactPage({ locale }: { locale: Locale }) {
   return (

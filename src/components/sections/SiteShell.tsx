@@ -11,7 +11,7 @@ const translatedPages = ["/", "/about", "/contact"];
 
 /**
  * Спільна оболонка всіх сторінок: шапка, `<main>` зі сторінкою й футер.
- * Підключається лише в `src/app/layout.tsx`. Мову (UA / EN) бере зі шляху: `/en` і `/en/...` це EN.
+ * Підключається лише в `src/app/RootDocument.tsx`. Мову (UA / EN) бере зі шляху: `/en` і `/en/...` це EN.
  * `display: contents` не створює рамки, тож шапка лишається липкою відносно всієї сторінки.
  */
 export function SiteShell({ children }: { children: ReactNode }) {
