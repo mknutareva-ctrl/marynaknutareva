@@ -16,6 +16,13 @@ const glows = [
   "top-2/3 left-1/3",
   "top-3/4 -left-20",
   "bottom-16 right-0",
+  // До 1024 сторінка значно довша, тому там ще шість кіл між основними.
+  "top-1/12 right-0 lg:hidden",
+  "top-1/6 -left-20 lg:hidden",
+  "top-5/12 -left-20 lg:hidden",
+  "top-7/12 right-0 lg:hidden",
+  "top-5/6 right-0 lg:hidden",
+  "top-11/12 -left-20 lg:hidden",
 ];
 
 /**
@@ -28,7 +35,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
     <div className="relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {glows.map((position) => (
-          <div key={position} className={`absolute size-glow rounded-full bg-glow blur-glow ${position}`} />
+          <div key={position} className={`absolute aspect-square w-3/4 rounded-full bg-glow blur-glow-wide md:w-1/2 lg:size-glow lg:blur-glow ${position}`} />
         ))}
       </div>
       <div className="relative flex flex-col gap-section">
