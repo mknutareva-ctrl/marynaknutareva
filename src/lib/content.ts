@@ -50,7 +50,7 @@ export type Content = {
     /** Рядок під формою на головній: `prefix`, посилання й `suffix` не розриваються між рядками. */
     more: { before: string; prefix: string; link: string; suffix: string; href: string };
   };
-  footer: { contactsLabel: string };
+  footer: { contactsLabel: string; pagesLabel: string };
   aboutPage: AboutPageContent;
   contactPage: ContactPageContent;
 };
@@ -110,7 +110,7 @@ export const content: Record<Locale, Content> = {
       intro: "Відкрита до нових проєктів. Напишіть про вашу задачу",
       more: { before: "Інші способи зв'язку - на сторінці ", prefix: "„", link: "Контакти", suffix: "“", href: "/contact" },
     },
-    footer: { contactsLabel: "Контакти" },
+    footer: { contactsLabel: "Контакти", pagesLabel: "Сторінки" },
     aboutPage: {
       intro: {
         role: "UX/UI-дизайнерка",
@@ -262,7 +262,7 @@ export const content: Record<Locale, Content> = {
       intro: "Open to new projects. Tell me about your task",
       more: { before: "Other ways to reach me are on the ", prefix: "", link: "Contact", suffix: " page", href: "/en/contact" },
     },
-    footer: { contactsLabel: "Contacts" },
+    footer: { contactsLabel: "Contacts", pagesLabel: "Pages" },
     aboutPage: {
       intro: {
         role: "UX/UI designer",

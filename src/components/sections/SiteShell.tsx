@@ -26,7 +26,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <Header
         name="Maryna Knutareva"
         items={content[locale].navItems}
-        active={pathname}
         language={locale === "en" ? "EN" : "UA"}
         languageHrefs={languageHrefs}
       />

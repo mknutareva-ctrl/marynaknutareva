@@ -17,12 +17,14 @@ const contacts = [
 ];
 
 /**
- * Футер (`#footer`): зліва логотип, справа три контакти-іконки. Без заголовка й перемикача мови.
+ * Футер (`#footer`): логотип, посилання на сторінки («Про мене», «Контакти») і три контакти-іконки. Без заголовка й перемикача мови.
  * Контакти — `Button` з варіантом `link` і іконкою (Telegram і LinkedIn з `newTab`); назва лишається в `aria-label`.
  * Іконка на hover міняє колір з accent на ink.
- * На 375 логотип і контакти по центру один під одним, від 768 в один рядок.
+ * Посилання на сторінки — ті самі пункти меню без якорів, `Button` з варіантом `link`.
+ * На 375 усе по центру один під одним, від 768 в один рядок.
  */
 export function Footer({ locale = "uk" }: { locale?: Locale }) {
+  const pages = content[locale].navItems.filter((item) => !item.href.includes("#"));
   return (
     <footer
       id="footer"
@@ -31,6 +33,17 @@ export function Footer({ locale = "uk" }: { locale?: Locale }) {
       <div className="mx-auto max-w-page border-t border-line py-8">
         <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between">
           <Image src={logo} alt="Maryna Knutareva" className="h-8 w-auto" />
+          <nav aria-label={content[locale].footer.pagesLabel}>
+            <ul className="flex items-center gap-6">
+              {pages.map((page) => (
+                <li key={page.href}>
+                  <Button href={page.href} variant="link">
+                    {page.label}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <nav aria-label={content[locale].footer.contactsLabel}>
             <ul className="flex items-center gap-2">
               {contacts.map((contact) => (

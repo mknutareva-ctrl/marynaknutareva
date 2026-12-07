@@ -68,8 +68,8 @@
 | `Button` | `variant`: `primary` / `secondary` / `link` (текст без заливки, стрілку `→` додають у текст); `size`: `md` / `lg`; з `href` це посилання (`next/link`), з `newTab` воно відкривається в новій вкладці | hover, focus, disabled (`disabled` + `disabledReason`) |
 | `FormField` | `label` (обов'язковий), `error` (перед текстом прихований префікс «Помилка:», інший текст через `errorPrefix`), `id` (власний, id помилки `<id>-error`), `multiline` (+ `rows`, за замовчуванням 4) дає `<textarea>`, решта пропсів `<input>` / `<textarea>`, зокрема `autoComplete` | hover, focus, disabled, error |
 | `WorkCard` | `brand`, `title`, `description`, `href`, `image`, необов'язкові `status`, `imageAlt` | hover, focus (уся картка є посиланням) |
-| `Navigation` | `items`, `active`, `label`; на вузькому екрані згортається в кнопку «Меню», Esc закриває | hover, focus, active (`aria-current="page"`) |
-| `Header` | `name`, `items`, `active`, `language` (`UA` / `EN`), `languageHrefs` (адреси поточної сторінки обома мовами); логотип, навігація, перемикач мови | hover, focus, активна мова |
+| `Navigation` | `items`, `label`, `menuLabel`; активний пункт сам визначає через `usePathname`; до 1024 згортається в кнопку-іконку «Меню» (disclosure), її закривають Esc, вибір пункту й зміна адреси; поля натискання кнопки й пунктів від 44px. Той самий файл дає `NavigationHomeLink` (ім'я-логотип) | hover, focus, active (`aria-current="page"`), меню відкрите / закрите |
+| `Header` | `name`, `items`, `language` (`UA` / `EN`), `languageHrefs` (адреси поточної сторінки обома мовами); логотип, навігація, перемикач мови | hover, focus, активна мова |
 | `RoleChip` | `children` (назва ролі) | не інтерактивний |
 | `ServiceCard` | `image`, `title`, `description`, необов'язковий `imageAlt` | не інтерактивний |
 | `ProcessNote` | `children` (короткий текст у акцентній картці) | не інтерактивний |

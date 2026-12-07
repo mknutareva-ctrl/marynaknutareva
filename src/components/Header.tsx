@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/assets/logo.svg";
-import { Navigation, type NavigationItem } from "./Navigation";
+import { Navigation, NavigationHomeLink, type NavigationItem } from "./Navigation";
 
 export type HeaderLanguage = "UA" | "EN";
 
@@ -10,8 +10,6 @@ export type HeaderProps = {
   name: string;
   /** Пункти меню. */
   items: NavigationItem[];
-  /** `href` активного пункту меню. */
-  active?: string;
   /** Поточна мова сайту. */
   language?: HeaderLanguage;
   /** Куди ведуть UA і EN: адреси поточної сторінки обома мовами. Без нього — головні `/` і `/en`. */
@@ -37,7 +35,6 @@ const focus =
 export function Header({
   name,
   items,
-  active,
   language = "UA",
   languageHrefs = homeHrefs,
 }: HeaderProps) {
@@ -46,16 +43,14 @@ export function Header({
     <header id="header" className="sticky top-0 z-20 border-b border-line bg-surface-header/80 font-sans backdrop-blur-header">
       <div className="flex items-center gap-2 px-4 py-3 md:px-8 lg:px-page-x md:py-4">
         <div className="flex flex-1 justify-start">
-          <Link href={english ? "/en" : "/"} className={`block rounded-control ${focus}`}>
+          <NavigationHomeLink href={english ? "/en" : "/"} className={`block rounded-control ${focus}`}>
             <Image src={logo} alt={name} priority className="h-8 w-auto md:h-10 lg:h-8 xl:h-10" />
-          </Link>
+          </NavigationHomeLink>
         </div>
         <Navigation
           items={items}
-          active={active}
           label={english ? "Main menu" : undefined}
           menuLabel={english ? "Menu" : undefined}
-          closeLabel={english ? "Close" : undefined}
         />
         <div className="flex lg:flex-1 lg:justify-end">
           <ul aria-label={english ? "Language" : "Мова"} className="flex items-center gap-2">
