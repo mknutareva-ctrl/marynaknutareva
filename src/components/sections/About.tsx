@@ -18,7 +18,7 @@ export function About({ locale = "uk" }: { locale?: Locale }) {
           </div>
           <div className="flex flex-col items-start gap-6 lg:flex-1">
             <p className="text-body">{text.text}</p>
-            <Button href="#about" variant="link">
+            <Button href={locale === "en" ? "/en/about" : "/about"} variant="link">
               {text.link}
             </Button>
           </div>

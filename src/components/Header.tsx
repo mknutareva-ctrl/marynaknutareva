@@ -14,12 +14,16 @@ export type HeaderProps = {
   active?: string;
   /** Поточна мова сайту. */
   language?: HeaderLanguage;
+  /** Куди ведуть UA і EN: адреси поточної сторінки обома мовами. Без нього — головні `/` і `/en`. */
+  languageHrefs?: Record<HeaderLanguage, string>;
 };
 
-const languages: { code: HeaderLanguage; lang: string; href: string }[] = [
-  { code: "UA", lang: "uk", href: "/" },
-  { code: "EN", lang: "en", href: "/en" },
+const languages: { code: HeaderLanguage; lang: string }[] = [
+  { code: "UA", lang: "uk" },
+  { code: "EN", lang: "en" },
 ];
+
+const homeHrefs: Record<HeaderLanguage, string> = { UA: "/", EN: "/en" };
 
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
@@ -30,7 +34,13 @@ const focus =
  * На вузькому екрані навігація згортається в кнопку, а меню відкривається на всю ширину шапки.
  * З `language="EN"` службові тексти (меню, мова) англійською, а логотип веде на `/en`.
  */
-export function Header({ name, items, active, language = "UA" }: HeaderProps) {
+export function Header({
+  name,
+  items,
+  active,
+  language = "UA",
+  languageHrefs = homeHrefs,
+}: HeaderProps) {
   const english = language === "EN";
   return (
     <header id="header" className="sticky top-0 z-20 border-b border-line bg-surface-header/80 font-sans backdrop-blur-header">
@@ -54,7 +64,7 @@ export function Header({ name, items, active, language = "UA" }: HeaderProps) {
               return (
                 <li key={item.code}>
                   <Link
-                    href={item.href}
+                    href={languageHrefs[item.code]}
                     lang={item.lang}
                     aria-current={current ? "true" : undefined}
                     className={

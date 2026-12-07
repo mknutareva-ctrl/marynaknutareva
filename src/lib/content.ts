@@ -2,6 +2,20 @@ export type Locale = "uk" | "en";
 
 type Service = { title: string; description: string };
 
+type Card = { title: string; text: string };
+
+type CardsBlock = { subtitle: string; title: string; intro: string; items: Card[] };
+
+/** Тексти сторінки «Про мене», дослівно з `docs/about.md`. */
+type AboutPageContent = {
+  intro: { role: string; title: string; text: string };
+  background: CardsBlock;
+  principles: CardsBlock;
+  help: { title: string; items: string[]; pause: string };
+  facts: { subtitle: string; title: string; items: string[]; imageAlt: string };
+  cta: { title: string; text: string; action: string; href: string };
+};
+
 export type Content = {
   navItems: { label: string; href: string }[];
   hero: {
@@ -17,16 +31,17 @@ export type Content = {
   about: { subtitle: string; title: string; text: string; link: string };
   contact: { subtitle: string; title: string; intro: string };
   footer: { contactsLabel: string };
+  aboutPage: AboutPageContent;
 };
 
 /** Тексти сторінки за мовою. UA дослівно з `docs/homepage.md`; EN: Послуги й «Про мене» з опису, решта за чернеткою, яку Марина погодила. */
 export const content: Record<Locale, Content> = {
   uk: {
-    // Окремих сторінок ще немає, тому пункти ведуть на якорі секцій головної; початковий / робить їх робочими з будь-якої сторінки.
+    // «Про мене» веде на свою сторінку; решта окремих сторінок ще не мають, тому це якорі секцій головної (початковий / робить їх робочими всюди).
     navItems: [
       { label: "Роботи", href: "/#works" },
       { label: "Послуги", href: "/#services" },
-      { label: "Про мене", href: "/#about" },
+      { label: "Про мене", href: "/about" },
       { label: "Контакти", href: "/#contact" },
     ],
     hero: {
@@ -74,12 +89,92 @@ export const content: Record<Locale, Content> = {
       intro: "Відкрита до нових проєктів. Напишіть про вашу задачу",
     },
     footer: { contactsLabel: "Контакти" },
+    aboutPage: {
+      intro: {
+        role: "UX/UI-дизайнерка",
+        title: "Привіт, я Марина. Проєктую сайти для експертів і нішевих брендів",
+        text: "Мій шлях у дизайн прийшов через маркетинг та QA, тому для мене дизайн – це не просто декоративні макети, а робочий інструмент для вирішення конкретних бізнес-завдань та турботи про користувача.",
+      },
+      background: {
+        subtitle: "Шлях та компетенції",
+        title: "Мій досвід та шлях у UX/UI",
+        intro: "Маркетинг, тестування й дизайн, які я поєдную в роботі над сайтом.",
+        items: [
+          {
+            title: "Маркетинг",
+            text: "Працювала в маркетингу, тому думаю про сайт як про інструмент бізнесу: для кого він, що має зробити відвідувач і як це пов'язано з цілями клієнта.",
+          },
+          {
+            title: "Тестування",
+            text: "Працювала в тестуванні, тому звикла помічати, де інтерфейс може підвести, і думати про стани й крайові випадки ще на етапі макетів.",
+          },
+          {
+            title: "UX/UI-дизайн",
+            text: "Проєктую структуру й дизайн сайтів. Роблю дослідження конкурентів, вайєрфрейми, UI, прототипи у Figma, дизайн-системи та компоненти, передаю проєкт у розробку.",
+          },
+        ],
+      },
+      principles: {
+        subtitle: "Філософія роботи",
+        title: "Принципи, якими я керуюся",
+        intro: "На що я спираюся, коли проєктую сайт і працюю з клієнтом.",
+        items: [
+          {
+            title: "Структура перед візуалом",
+            text: "Спочатку будую структуру сторінок і вайєрфрейми, і лише коли вона працює, переходжу до візуальної частини.",
+          },
+          {
+            title: "Зрозумілість для користувача",
+            text: "Чітка ієрархія, достатньо простору й логічні акценти, щоб людина швидко бачила, що їй робити далі.",
+          },
+          {
+            title: "Прозорий процес",
+            text: "Показую проміжні результати в ході роботи, тож клієнт бачить, куди рухається проєкт, і може вчасно вплинути на напрям.",
+          },
+          {
+            title: "Готовність до розробки",
+            text: "Передаю файл у Figma з автолейаутами, токенами й UI-кітом, тож розробникам зрозуміло, як зібрати сайт.",
+          },
+        ],
+      },
+      help: {
+        title: "З чим я допомагаю",
+        items: [
+          "Структура сайту",
+          "Дослідження конкурентів і вайєрфрейми",
+          "UI-дизайн",
+          "Прототипи у Figma",
+          "Дизайн-система й компоненти",
+          "Передача в розробку",
+        ],
+        pause: "Зупинити",
+      },
+      facts: {
+        subtitle: "Факти",
+        title: "Трохи про мене",
+        items: [
+          "Щаслива власниця цвергшнауцера Луни.",
+          "Книжки люблю більше, ніж фільми.",
+          "Захоплююся в'язанням гачком, вишивкою та плетінням з бісеру.",
+          "Натхнення шукаю в природі та архітектурі.",
+          "Розмовляю українською та англійською, вивчала також іспанську, трохи французьку та словацьку.",
+          "Мрію побачити північне сяйво.",
+        ],
+        imageAlt: "Акварельний малюнок цвергшнауцера Луни",
+      },
+      cta: {
+        title: "Відкрита до нових проєктів",
+        text: "Якщо вам близький мій підхід, напишіть мені.",
+        action: "Написати мені",
+        href: "/#contact",
+      },
+    },
   },
   en: {
     navItems: [
       { label: "Work", href: "/en#works" },
       { label: "Services", href: "/en#services" },
-      { label: "About", href: "/en#about" },
+      { label: "About", href: "/en/about" },
       { label: "Contact", href: "/en#contact" },
     ],
     hero: {
@@ -127,5 +222,85 @@ export const content: Record<Locale, Content> = {
       intro: "Open to new projects. Tell me about your task",
     },
     footer: { contactsLabel: "Contacts" },
+    aboutPage: {
+      intro: {
+        role: "UX/UI designer",
+        title: "Hi, I'm Maryna. I design websites for experts and niche brands",
+        text: "My path to design led through marketing and QA; therefore, for me, design is not merely about decorative layouts, but a functional tool for solving specific business challenges and caring for the user.",
+      },
+      background: {
+        subtitle: "Path and skills",
+        title: "My experience and path into UX/UI",
+        intro: "Marketing, testing and design, combined in how I work on a website.",
+        items: [
+          {
+            title: "Marketing",
+            text: "I worked in marketing, so I think of a website as a business tool: who it's for, what a visitor should do, and how that ties to the client's goals.",
+          },
+          {
+            title: "Testing",
+            text: "I worked in testing, so I'm used to spotting where an interface can fail, and I think about states and edge cases while still designing the layouts.",
+          },
+          {
+            title: "UX/UI design",
+            text: "I design the structure and look of websites. I do competitor research, wireframes, UI, Figma prototypes, design systems and components, and hand projects over to development.",
+          },
+        ],
+      },
+      principles: {
+        subtitle: "Work philosophy",
+        title: "Principles I work by",
+        intro: "What I rely on when I design a website and work with a client.",
+        items: [
+          {
+            title: "Structure before visuals",
+            text: "I start with page structure and wireframes, and move to the visual layer only once the structure works.",
+          },
+          {
+            title: "Clarity for the user",
+            text: "Clear hierarchy, enough space and logical emphasis, so people quickly see what to do next.",
+          },
+          {
+            title: "Transparent process",
+            text: "I share interim results as I work, so clients see where the project is heading and can steer it in time.",
+          },
+          {
+            title: "Ready for development",
+            text: "I hand over a Figma file with auto layouts, tokens and a UI kit, so developers know how to build the site.",
+          },
+        ],
+      },
+      help: {
+        title: "What I help with",
+        items: [
+          "Website structure",
+          "Competitor research and wireframes",
+          "UI design",
+          "Figma prototypes",
+          "Design system and components",
+          "Developer handoff",
+        ],
+        pause: "Pause",
+      },
+      facts: {
+        subtitle: "Facts",
+        title: "A little about me",
+        items: [
+          "Happy owner of a miniature schnauzer named Luna.",
+          "I like books more than films.",
+          "I crochet, embroider and make beadwork.",
+          "I find inspiration in nature and architecture.",
+          "I speak Ukrainian and English, and have also studied Spanish, a little French and Slovak.",
+          "I dream of seeing the northern lights.",
+        ],
+        imageAlt: "Watercolour drawing of Luna, a miniature schnauzer",
+      },
+      cta: {
+        title: "Open to new projects",
+        text: "If my approach resonates with you, message me.",
+        action: "Message me",
+        href: "/en#contact",
+      },
+    },
   },
 };

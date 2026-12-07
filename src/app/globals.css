@@ -103,6 +103,16 @@
   --perspective-*: initial;
   --container-*: initial; /* max-w-3xl тощо; нижче лишається лише --container-page */
 
+  /* ── Анімація: стрічка «З чим я допомагаю» на сторінці «Про мене» ────── */
+  --animate-marquee: marquee 60s linear infinite; /* рух по колу: animate-marquee */
+  --animate-marquee-paused: marquee 60s linear infinite paused; /* та сама анімація на паузі */
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%); /* вміст подвоєний, тож половина дає безшовне коло */
+    }
+  }
+
   /* ── Пропорції картинок (стандартні aspect-* не скидаємо) ───────────── */
   --aspect-cover: 4 / 3; /* обкладинка роботи */
   --aspect-portrait: 3 / 4; /* портрет */

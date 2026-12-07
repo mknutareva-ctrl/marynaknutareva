@@ -57,6 +57,7 @@
 - **Радіуси:** `rounded-control` (8px, кнопки й поля), `rounded-card` (16px, картки), `rounded-full` (круг, вбудоване).
 - **Тіні:** `shadow-chip`, `shadow-control` (кнопки), `shadow-card` (портрет у hero).
 - **Розмиття:** `blur-glow` (64px), `backdrop-blur-header` (12px).
+- **Анімація:** `animate-marquee` і `animate-marquee-paused` (стрічка на сторінці «Про мене»), лише з `motion-safe:`.
 - **Пропорції:** `aspect-cover` (4/3, обкладинка роботи), `aspect-portrait` (3/4, портрет). Решта `aspect-*` Tailwind не скинута.
 
 ## Компоненти
@@ -69,7 +70,7 @@
 | `FormField` | `label` (обов'язковий), `error` (перед текстом прихований префікс «Помилка:», інший текст через `errorPrefix`), `id` (власний, id помилки `<id>-error`), `multiline` (+ `rows`, за замовчуванням 4) дає `<textarea>`, решта пропсів `<input>` / `<textarea>`, зокрема `autoComplete` | hover, focus, disabled, error |
 | `WorkCard` | `brand`, `title`, `description`, `href`, `image`, необов'язкові `status`, `imageAlt` | hover, focus (уся картка є посиланням) |
 | `Navigation` | `items`, `active`, `label`; на вузькому екрані згортається в кнопку «Меню», Esc закриває | hover, focus, active (`aria-current="page"`) |
-| `Header` | `name`, `items`, `active`, `language` (`UA` / `EN`); логотип, навігація, перемикач мови | hover, focus, активна мова |
+| `Header` | `name`, `items`, `active`, `language` (`UA` / `EN`), `languageHrefs` (адреси поточної сторінки обома мовами); логотип, навігація, перемикач мови | hover, focus, активна мова |
 | `RoleChip` | `children` (назва ролі) | не інтерактивний |
 | `ServiceCard` | `image`, `title`, `description`, необов'язковий `imageAlt` | не інтерактивний |
 | `ProcessNote` | `children` (короткий текст у акцентній картці) | не інтерактивний |
@@ -99,6 +100,7 @@
 ### Прийняті винятки (аудит не піднімає їх повторно)
 
 - Позиції кіл світіння в hero (`-top-16`, `-left-20`, `bottom-16`, `top-16`, `left-1/3`): декоративне позиціонування поза набором 8–32 px.
+- Стрічка «З чим я допомагаю»: пауза через прозору `<button>` поверх стрічки, не `Button` (видимого вигляду в неї немає).
 - Логотип `h-10` (40px) у шапці (на 1024–1279 `lg:h-8`, 32px, щоб українське меню не стискало логотип) й `gap-16` (64px) між блоками тексту в hero.
 - Посилання-логотип у шапці без hover: лише focus.
 - Службові утиліти поза `@theme`: `z-10`, `z-20`, `opacity-50`, `bg-surface-header/80`, `outline-2 outline-offset-2`, `underline-offset-4`, `sr-only` (візуально прихований текст для скрінрідера, префікс «Помилка:» у `FormField`, поле-пастка від ботів у формі заявки), `resize-y` (розтягування багаторядкового поля).
@@ -118,4 +120,5 @@
 - План сайту: `docs/plan-saitu-portfolio.html`
 - Опис головної сторінки (блоки, тексти, поведінка на 375/768/1024/1440): `docs/homepage.md`
 - Спільне для всіх сторінок (шапка з навігацією, футер): `docs/layout.md`
+- Опис сторінки «Про мене» (`/about` і `/en/about`: секції, тексти, поведінка на 375/768/1024/1440): `docs/about.md`
 - Storybook: `npm run storybook`, http://localhost:6006. Історії `Components/*` лежать поруч із компонентами, токени на сторінці `Foundations/Tokens` (`src/stories/Tokens.mdx`), конфіг у `.storybook/`.

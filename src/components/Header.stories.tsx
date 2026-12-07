@@ -27,6 +27,7 @@ const meta = {
 | \`items\` | пункти меню, масив \`{ label, href }\` | немає |
 | \`active\` | \`href\` активного пункту меню | немає |
 | \`language\` | \`UA\`, \`EN\` | \`UA\` |
+| \`languageHrefs\` | куди ведуть перемикачі: \`{ UA, EN }\`, адреси поточної сторінки обома мовами | \`{ UA: "/", EN: "/en" }\` |
 
 Мова \`EN\` також перемикає службові тексти шапки англійською (кнопка «Menu» / «Close», назви меню й перемикача мови для скрінрідерів), а логотип веде на \`/en\`. Тексти пунктів меню передає сторінка.
 
@@ -57,6 +58,7 @@ import { Header } from "@/components/Header";
   ]}
   active="/works"
   language="UA"
+  languageHrefs={{ UA: "/about", EN: "/en/about" }}
 />
 \`\`\`
 `,
@@ -72,6 +74,7 @@ import { Header } from "@/components/Header";
     },
     language: { control: "select", options: ["UA", "EN"] },
     items: { control: false },
+    languageHrefs: { control: false },
   },
   args: {
     name: "Maryna Knutareva",
