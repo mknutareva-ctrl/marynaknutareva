@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NotFoundMessage } from "@/components/sections/NotFoundMessage";
 import { RootDocument } from "./RootDocument";
 
 export const metadata: Metadata = {
@@ -9,10 +10,7 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <RootDocument lang="uk">
-      <section className="flex flex-col items-center gap-4 px-4 py-section text-center">
-        <h1 className="text-heading">404</h1>
-        <p className="text-body">This page could not be found.</p>
-      </section>
+      <NotFoundMessage />
     </RootDocument>
   );
 }

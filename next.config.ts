@@ -19,6 +19,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Неіснуючі адреси під /en отримують англійську 404 (src/app/en/page-not-found).
+  // fallback спрацьовує лише тоді, коли не знайдено ні сторінки, ні файлу.
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [{ source: "/en/:path+", destination: "/en/page-not-found" }],
+    };
+  },
   turbopack: {
     rules: {
       "*.css": {
