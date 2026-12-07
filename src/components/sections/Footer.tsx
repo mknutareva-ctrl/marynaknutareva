@@ -7,13 +7,13 @@ import logo from "@/assets/logo.svg";
 import telegramIcon from "@/assets/icon-telegram.svg";
 import telegramIconInk from "@/assets/icon-telegram-ink.svg";
 import { Button } from "@/components/Button";
-import { content, type Locale } from "@/lib/content";
+import { content, contactLinks, type Locale } from "@/lib/content";
 
 // `icon` — колір accent, `iconHover` — той самий файл кольору ink: SVG через `next/image` не змінює колір класом.
 const contacts = [
-  { label: "Telegram", href: "https://t.me/m_knutareva", newTab: true, icon: telegramIcon, iconHover: telegramIconInk },
-  { label: "email", href: "mailto:m.knutareva@gmail.com", icon: emailIcon, iconHover: emailIconInk },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/maryna-knutareva/", newTab: true, icon: linkedinIcon, iconHover: linkedinIconInk },
+  { label: "Telegram", href: contactLinks.telegram, newTab: true, icon: telegramIcon, iconHover: telegramIconInk },
+  { label: "email", href: contactLinks.email, icon: emailIcon, iconHover: emailIconInk },
+  { label: "LinkedIn", href: contactLinks.linkedin, newTab: true, icon: linkedinIcon, iconHover: linkedinIconInk },
 ];
 
 /**

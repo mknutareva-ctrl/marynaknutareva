@@ -15,6 +15,21 @@ type AboutPageContent = {
   cta: { title: string; text: string; action: string; href: string };
 };
 
+/** Тексти сторінки «Контакти», дослівно з `docs/contact.md`. Заголовок форми береться з `contact.title`. */
+type ContactPageContent = {
+  intro: { subtitle: string; title: string; text: string; imageAlt: string };
+  channels: { title: string; telegram: string; email: string; linkedin: string };
+  guide: { title: string; intro: string; items: string[] };
+  next: { title: string; text: string };
+};
+
+/** Адреси каналів зв'язку: спільні для футера і сторінки «Контакти». */
+export const contactLinks = {
+  telegram: "https://t.me/m_knutareva",
+  email: "mailto:m.knutareva@gmail.com",
+  linkedin: "https://www.linkedin.com/in/maryna-knutareva/",
+};
+
 export type Content = {
   navItems: { label: string; href: string }[];
   hero: {
@@ -31,17 +46,18 @@ export type Content = {
   contact: { subtitle: string; title: string; intro: string };
   footer: { contactsLabel: string };
   aboutPage: AboutPageContent;
+  contactPage: ContactPageContent;
 };
 
 /** Тексти сторінки за мовою. UA дослівно з `docs/homepage.md`; EN: Послуги й «Про мене» з опису, решта за чернеткою, яку Марина погодила. */
 export const content: Record<Locale, Content> = {
   uk: {
-    // «Про мене» веде на свою сторінку; решта окремих сторінок ще не мають, тому це якорі секцій головної (початковий / робить їх робочими всюди).
+    // «Про мене» й «Контакти» ведуть на свої сторінки; решта окремих сторінок ще не мають, тому це якорі секцій головної (початковий / робить їх робочими всюди).
     navItems: [
       { label: "Роботи", href: "/#works" },
       { label: "Послуги", href: "/#services" },
       { label: "Про мене", href: "/about" },
-      { label: "Контакти", href: "/#contact" },
+      { label: "Контакти", href: "/contact" },
     ],
     hero: {
       role: "UX/UI-дизайнерка",
@@ -153,7 +169,35 @@ export const content: Record<Locale, Content> = {
         title: "Відкрита до нових проєктів",
         text: "Якщо вам близький мій підхід, напишіть мені.",
         action: "Написати мені",
-        href: "/#contact",
+        href: "/contact",
+      },
+    },
+    contactPage: {
+      intro: {
+        subtitle: "Зв'язок",
+        title: "Давайте поговоримо про ваш проєкт",
+        text: "Я беру проєктну роботу й відповідаю українською та англійською. Напишіть мені зручним для вас способом.",
+        imageAlt: "Акварельний малюнок робочого столу з ноутбуком і блокнотом",
+      },
+      channels: {
+        title: "Канали зв'язку",
+        telegram: "Швидкий спосіб почати розмову.",
+        email: "Якщо хочете одразу надіслати опис проєкту чи файли.",
+        linkedin: "Для професійного знайомства.",
+      },
+      guide: {
+        title: "Що написати в першому повідомленні",
+        intro: "Щоб я швидше зрозуміла вашу задачу, напишіть:",
+        items: [
+          "що за проєкт і для кого він (експерт, бренд, послуга чи продукт);",
+          "чи є вже сайт, і якщо є, надішліть посилання;",
+          "що потрібно: структура, дизайн або обидва;",
+          "орієнтовні терміни, якщо вони є.",
+        ],
+      },
+      next: {
+        title: "Що буде далі",
+        text: "Я відповім протягом 1 робочого дня і запропоную коротку розмову або одразу уточню питання. Далі розповім, як ми можемо працювати, і буду показувати проміжні результати в ході проєкту.",
       },
     },
   },
@@ -162,7 +206,7 @@ export const content: Record<Locale, Content> = {
       { label: "Work", href: "/en#works" },
       { label: "Services", href: "/en#services" },
       { label: "About", href: "/en/about" },
-      { label: "Contact", href: "/en#contact" },
+      { label: "Contact", href: "/en/contact" },
     ],
     hero: {
       role: "UX/UI designer",
@@ -274,7 +318,35 @@ export const content: Record<Locale, Content> = {
         title: "Open to new projects",
         text: "If my approach resonates with you, message me.",
         action: "Message me",
-        href: "/en#contact",
+        href: "/en/contact",
+      },
+    },
+    contactPage: {
+      intro: {
+        subtitle: "Contact",
+        title: "Let's talk about your project",
+        text: "I'm taking on project work and reply in Ukrainian and English. Write to me in the way that suits you best.",
+        imageAlt: "Watercolour drawing of a desk with a laptop and a notebook",
+      },
+      channels: {
+        title: "Ways to reach me",
+        telegram: "The quickest way to start a conversation.",
+        email: "If you'd like to send a project brief or files right away.",
+        linkedin: "For a professional introduction.",
+      },
+      guide: {
+        title: "What to include in your first message",
+        intro: "To help me understand your task faster, tell me:",
+        items: [
+          "what the project is and who it's for (an expert, a brand, a service or a product);",
+          "whether you already have a site, and a link if you do;",
+          "what you need: structure, design or both;",
+          "rough timing, if you have one.",
+        ],
+      },
+      next: {
+        title: "What happens next",
+        text: "I'll reply within 1 business day and suggest a short call or ask a few follow-up questions. Then I'll walk you through how we could work together and share interim results as the project moves.",
       },
     },
   },

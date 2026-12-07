@@ -7,7 +7,7 @@ import { content, type Locale } from "@/lib/content";
 import { Footer } from "./Footer";
 
 // Сторінки, які є обома мовами (шлях без `/en`). З інших адрес (наприклад, 404) перемикач веде на головну.
-const translatedPages = ["/", "/about"];
+const translatedPages = ["/", "/about", "/contact"];
 
 /**
  * Спільна оболонка всіх сторінок: шапка, `<main>` зі сторінкою й футер.
