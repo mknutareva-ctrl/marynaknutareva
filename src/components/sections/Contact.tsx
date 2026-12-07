@@ -1,8 +1,10 @@
+import { Button } from "@/components/Button";
 import { content, type Locale } from "@/lib/content";
 import { ContactForm } from "./ContactForm";
 
 /**
- * Секція «Форма» (`#contact`): картка з кольоровими плямами, у ній заголовок і форма заявки.
+ * Секція «Форма» (`#contact`): картка з кольоровими плямами, у ній заголовок і форма заявки,
+ * під формою рядок із посиланням на сторінку «Контакти».
  * Від 1024 заголовок зліва, форма справа; нижче заголовок над формою, на 768 картка вужча.
  * Не використовує `Section`, бо той ставить заголовок над вмістом, а тут він у колонці.
  */
@@ -23,8 +25,18 @@ export function Contact({ locale = "uk" }: { locale?: Locale }) {
               <h2 className="text-heading">{text.title}</h2>
               <p className="text-body text-ink-muted">{text.intro}</p>
             </div>
-            <div className="w-full lg:flex-1">
+            <div className="flex w-full flex-col gap-6 lg:flex-1">
               <ContactForm locale={locale} />
+              <p className="text-body text-ink-muted">
+                {text.more.before}
+                <span className="whitespace-nowrap">
+                  {text.more.prefix}
+                  <Button href={text.more.href} variant="link">
+                    {text.more.link}
+                  </Button>
+                  {text.more.suffix}
+                </span>
+              </p>
             </div>
           </div>
         </div>

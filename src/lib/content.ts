@@ -43,7 +43,13 @@ export type Content = {
   works: { title: string };
   services: { subtitle: string; title: string; items: [Service, Service, Service, Service] };
   about: { subtitle: string; title: string; text: string; link: string };
-  contact: { subtitle: string; title: string; intro: string };
+  contact: {
+    subtitle: string;
+    title: string;
+    intro: string;
+    /** Рядок під формою на головній: `prefix`, посилання й `suffix` не розриваються між рядками. */
+    more: { before: string; prefix: string; link: string; suffix: string; href: string };
+  };
   footer: { contactsLabel: string };
   aboutPage: AboutPageContent;
   contactPage: ContactPageContent;
@@ -102,6 +108,7 @@ export const content: Record<Locale, Content> = {
       subtitle: "Зв'язок",
       title: "Напишіть мені",
       intro: "Відкрита до нових проєктів. Напишіть про вашу задачу",
+      more: { before: "Інші способи зв'язку - на сторінці ", prefix: "„", link: "Контакти", suffix: "“", href: "/contact" },
     },
     footer: { contactsLabel: "Контакти" },
     aboutPage: {
@@ -253,6 +260,7 @@ export const content: Record<Locale, Content> = {
       subtitle: "Contact",
       title: "Write to me",
       intro: "Open to new projects. Tell me about your task",
+      more: { before: "Other ways to reach me are on the ", prefix: "", link: "Contact", suffix: " page", href: "/en/contact" },
     },
     footer: { contactsLabel: "Contacts" },
     aboutPage: {
