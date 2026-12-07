@@ -142,7 +142,7 @@ export const content: Record<Locale, Content> = {
         items: [
           "Щаслива власниця цвергшнауцера Луни.",
           "Книжки люблю більше, ніж фільми.",
-          "Захоплююся в'язанням гачком, вишивкою та плетінням з бісеру.",
+          "Люблю відвідувати нові країни та куштувати незвичну їжу.",
           "Натхнення шукаю в природі та архітектурі.",
           "Розмовляю українською та англійською, вивчала також іспанську, трохи французьку та словацьку.",
           "Мрію побачити північне сяйво.",
@@ -263,7 +263,7 @@ export const content: Record<Locale, Content> = {
         items: [
           "Happy owner of a miniature schnauzer named Luna.",
           "I like books more than films.",
-          "I crochet, embroider and make beadwork.",
+          "I love visiting new countries and trying unusual food.",
           "I find inspiration in nature and architecture.",
           "I speak Ukrainian and English, and have also studied Spanish, a little French and Slovak.",
           "I dream of seeing the northern lights.",

@@ -101,10 +101,12 @@
 | --- | --- |
 | Щаслива власниця цвергшнауцера Луни. | Happy owner of a miniature schnauzer named Luna. |
 | Книжки люблю більше, ніж фільми. | I like books more than films. |
-| Захоплююся в'язанням гачком, вишивкою та плетінням з бісеру. | I crochet, embroider and make beadwork. |
+| Люблю відвідувати нові країни та куштувати незвичну їжу. | I love visiting new countries and trying unusual food. |
 | Натхнення шукаю в природі та архітектурі. | I find inspiration in nature and architecture. |
 | Розмовляю українською та англійською, вивчала також іспанську, трохи французьку та словацьку. | I speak Ukrainian and English, and have also studied Spanish, a little French and Slovak. |
 | Мрію побачити північне сяйво. | I dream of seeing the northern lights. |
+
+Третій факт відрізняється від файлу текстів: його замінено пізніше.
 
 **Фото:** акварель із Луною (`src/assets/facts-luna.webp`), квадрат (`aspect-square`), від 1024 ширина 5/12 контенту.
 
