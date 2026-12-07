@@ -15,7 +15,7 @@ type AboutPageContent = {
   cta: { title: string; text: string; action: string; href: string };
 };
 
-/** Тексти сторінки «Контакти», дослівно з `docs/contact.md`. Заголовок форми береться з `contact.title`. */
+/** Тексти сторінки «Контакти», дослівно з `docs/contact.md`. Тексти над формою беруться з `contact`, як на головній. */
 type ContactPageContent = {
   intro: { subtitle: string; title: string; text: string; imageAlt: string };
   channels: { title: string; telegram: string; linkedin: string; copyEmail: string; copied: string; copyFailed: string };
