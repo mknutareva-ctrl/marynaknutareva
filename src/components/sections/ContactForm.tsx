@@ -150,7 +150,8 @@ export function ContactForm({ locale = "uk" }: { locale?: Locale }) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Button type="submit" size="lg" disabled={pending} className="w-full md:w-auto">
+            {/* До 768 менший текст і вужчі поля: у великому розмірі підпис не вміщується в один рядок на 375. */}
+            <Button type="submit" size="lg" disabled={pending} className="w-full max-md:px-3 max-md:text-nav md:w-auto">
               {pending ? texts.submitPending : texts.submit}
             </Button>
             <p className="text-caption text-ink-muted">{texts.responseTime}</p>
