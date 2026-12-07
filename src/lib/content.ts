@@ -11,7 +11,6 @@ type AboutPageContent = {
   intro: { role: string; title: string; text: string };
   background: CardsBlock;
   principles: CardsBlock;
-  help: { title: string; items: string[]; pause: string };
   facts: { subtitle: string; title: string; items: string[]; imageAlt: string };
   cta: { title: string; text: string; action: string; href: string };
 };
@@ -137,18 +136,6 @@ export const content: Record<Locale, Content> = {
           },
         ],
       },
-      help: {
-        title: "З чим я допомагаю",
-        items: [
-          "Структура сайту",
-          "Дослідження конкурентів і вайєрфрейми",
-          "UI-дизайн",
-          "Прототипи у Figma",
-          "Дизайн-система й компоненти",
-          "Передача в розробку",
-        ],
-        pause: "Зупинити",
-      },
       facts: {
         subtitle: "Факти",
         title: "Трохи про мене",
@@ -269,18 +256,6 @@ export const content: Record<Locale, Content> = {
             text: "I hand over a Figma file with auto layouts, tokens and a UI kit, so developers know how to build the site.",
           },
         ],
-      },
-      help: {
-        title: "What I help with",
-        items: [
-          "Website structure",
-          "Competitor research and wireframes",
-          "UI design",
-          "Figma prototypes",
-          "Design system and components",
-          "Developer handoff",
-        ],
-        pause: "Pause",
       },
       facts: {
         subtitle: "Facts",
