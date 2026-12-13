@@ -87,16 +87,24 @@ export default config({
             "Place of this work in the list: 1 comes first. Check that no other work has the same number.",
           validation: { isRequired: true },
         }),
-        topics: fields.multiselect({
-          label: "Project type",
-          description: "Shown as tags on the card. You can pick several.",
-          options: [
-            { label: "Website", value: "website" },
-            { label: "Landing page", value: "landing-page" },
-            { label: "Online store", value: "online-store" },
-            { label: "Platform", value: "platform" },
-          ],
-        }),
+        topicsUk: fields.array(
+          fields.text({ label: "Tag", validation: { isRequired: true } }),
+          {
+            label: "Tags (Ukrainian)",
+            description:
+              "Shown on the card. One tag per line, for example «сайт», «лендінг», «інтернет-магазин», «платформа».",
+            itemLabel: (props) => props.value,
+          },
+        ),
+        topicsEn: fields.array(
+          fields.text({ label: "Tag", validation: { isRequired: true } }),
+          {
+            label: "Tags (English)",
+            description:
+              "The same tags for the English site, for example “website”, “landing page”, “online store”, “platform”.",
+            itemLabel: (props) => props.value,
+          },
+        ),
         summaryUk: fields.text({
           label: "Short description (Ukrainian)",
           description: "Up to 160 characters. Shown on the card and in search results.",
