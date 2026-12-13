@@ -23,7 +23,16 @@ const nextConfig: NextConfig = {
   // fallback спрацьовує лише тоді, коли не знайдено ні сторінки, ні файлу.
   async rewrites() {
     return {
-      beforeFiles: [],
+      // Keystatic у локальному режимі не має входу, тому в продакшн-збірці адмінку
+      // та її API закрито (404). Працює лише в `npm run dev`. Прибрати, коли
+      // сховище перейде на GitHub.
+      beforeFiles:
+        process.env.NODE_ENV === "production"
+          ? [
+              { source: "/keystatic/:path*", destination: "/_closed" },
+              { source: "/api/keystatic/:path*", destination: "/_closed" },
+            ]
+          : [],
       afterFiles: [],
       fallback: [{ source: "/en/:path+", destination: "/en/page-not-found" }],
     };

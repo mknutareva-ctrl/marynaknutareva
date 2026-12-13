@@ -8,6 +8,7 @@
 
 - Next.js (App Router), TypeScript, Tailwind CSS 4 (токени в `@theme`, без `tailwind.config`).
 - Шрифт: Manrope через `next/font`, файл `src/app/fonts.ts`, утиліта `font-sans`.
+- CMS: Keystatic у локальному режимі, адмінка `/keystatic` (див. «Кейси (Keystatic)»).
 - Команди: `npm run dev` (сайт), `npm run storybook` (порт 6006), `npm run build-storybook`, `npm run lint`.
 
 ## Робота з Git
@@ -94,7 +95,7 @@
 10. Після змін у компоненті оновлювати його історію й документацію в Storybook (скіл `storybook`). Змінив токен — перевір `src/stories/Tokens.mdx`.
 11. Ширини курсу в класах Tailwind: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовувати.
 12. Секції сторінок лежать у `src/components/sections/`, одна секція один компонент. Це не компоненти системи: історій у Storybook вони не потребують.
-13. Шапка і футер — лише в `src/app/RootDocument.tsx` (через `SiteShell`), сторінки їх не повторюють. Кореневих layout два: `src/app/(uk)/layout.tsx` (`lang="uk"`) і `src/app/en/layout.tsx` (`lang="en"`), 404 в `src/app/global-not-found.tsx`, а для неіснуючих адрес під `/en` в `src/app/en/not-found.tsx` (через `rewrites` у `next.config.ts` і сторінку `en/page-not-found`); текст обох спільний, `sections/NotFoundMessage.tsx`.
+13. Шапка і футер — лише в `src/app/RootDocument.tsx` (через `SiteShell`), сторінки їх не повторюють. Кореневих layout сайту два: `src/app/(uk)/layout.tsx` (`lang="uk"`) і `src/app/en/layout.tsx` (`lang="en"`); адмінка має свій, `src/app/(admin)/layout.tsx`, без шапки, футера й `globals.css`; 404 в `src/app/global-not-found.tsx`, а для неіснуючих адрес під `/en` в `src/app/en/not-found.tsx` (через `rewrites` у `next.config.ts` і сторінку `en/page-not-found`); текст обох спільний, `sections/NotFoundMessage.tsx`.
 
 ### Прийняті винятки (аудит не піднімає їх повторно)
 
@@ -106,6 +107,16 @@
 - Службові утиліти поза `@theme`: `z-10`, `z-20`, `opacity-50`, `bg-surface-header/80`, `outline-2 outline-offset-2`, `underline-offset-4`, `sr-only` (візуально прихований текст для скрінрідера, префікс «Помилка:» у `FormField`, поле-пастка від ботів у формі заявки), `resize-y` (розтягування багаторядкового поля).
 - Відступи поза набором нічим не блокуються (Tailwind 4 це не дозволяє): правило тримається на цьому файлі й аудиті, лінтера немає.
 - Двомовність: `/` (UA) і `/en` (EN) збирає один компонент `HomePage` (`src/components/sections/HomePage.tsx`) з тих самих секцій; кожна секція приймає `locale` (`uk` за замовчуванням). Тексти сторінки лежать у `src/lib/content.ts`, тексти форми в `src/lib/contact-form.ts`. EN для Послуг і «Про мене» дослівно з `docs/homepage.md`, решта EN-текстів складена як чернетка, яку Марина погодила; змінюючи текст, правити обидві мови. Секція «Роботи» поки лише із заголовком.
+
+## Кейси (Keystatic)
+
+- Конфіг: `keystatic.config.ts` у корені (колекція `work`, сховище `local`; GitHub підключимо пізніше).
+- Кейси: `content/work/<slug>/`: `index.mdoc` (поля й український текст) і `contentEn.mdoc` (англійський текст).
+- Картинки кейсів: `public/images/work/<slug>/` (обкладинка, картинка для шерингу, картинки з тексту). Теку `<slug>` Keystatic додає сам. Це виняток із правила 9: у `src/assets` вони не лежать.
+- Адмінка: `src/app/(admin)/layout.tsx` і `src/app/(admin)/keystatic/`, її API в `src/app/api/keystatic/[...params]/route.ts`. Адмінка англійською.
+- Поки сховище `local`, адмінка працює лише в `npm run dev`: у продакшн-збірці `/keystatic` і `/api/keystatic` віддають 404 (`rewrites` → `beforeFiles` у `next.config.ts`). Підключаючи GitHub, це прибрати.
+- Slug вводиться окремим полем: лише `a-z`, `0-9` і дефіс.
+- Сайт кейси поки не показує.
 
 ## Форма заявки
 
