@@ -42,7 +42,9 @@ async function readImage(src: string): Promise<WorkImage> {
   const file = path.join(process.cwd(), "public", decodeURI(src));
   const { width, height, orientation = 1 } = await sharp(await readFile(file)).metadata();
   // EXIF-орієнтація 5–8 означає, що картинку показують повернутою на 90°.
-  return orientation >= 5 ? { src, width: height, height: width } : { src, width, height };
+  // Оптимізатор Next не знаходить файл, якщо в назві лишити `+` (а також `#` чи `?`) некодованим.
+  const url = src.replace(/[+#?]/g, encodeURIComponent);
+  return orientation >= 5 ? { src: url, width: height, height: width } : { src: url, width, height };
 }
 
 /** Лише опубліковані кейси, за полем «Order». Єдине місце, де сайт читає кейси: чернетки відсіюються тут. */
