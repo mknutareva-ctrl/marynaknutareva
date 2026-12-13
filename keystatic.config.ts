@@ -6,6 +6,13 @@ const workImages = {
   publicPath: "/images/work/",
 } as const;
 
+// Картинки англійського тексту лежать окремо. У спільній теці однакові назви файлів дають два
+// однакові шляхи в коміті, і GitHub відхиляє збереження.
+const workImagesEn = {
+  directory: "public/images/work-en",
+  publicPath: "/images/work-en/",
+} as const;
+
 const tag = fields.text({
   label: "Tag",
   description: "One word or short phrase. Example: «Вебсайт» or “website”.",
@@ -142,8 +149,8 @@ export default config({
         contentEn: fields.markdoc({
           label: "Case text (English)",
           description:
-            "The same text in English. Add pictures as WebP; if a picture differs from the Ukrainian one, give its file a different name. Example: “**Task.** Create a website for selling consultations.”",
-          options: { image: workImages },
+            "The same text in English. Add pictures as WebP; you can use the same files as in the Ukrainian text. Example: “**Task.** Create a website for selling consultations.”",
+          options: { image: workImagesEn },
         }),
         cover: fields.image({
           label: "Cover picture",

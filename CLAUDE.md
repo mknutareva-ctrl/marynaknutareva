@@ -112,7 +112,7 @@
 
 - Конфіг: `keystatic.config.ts` у корені (колекція `work`). Сховище: у продакшн-збірці `github` (`mknutareva-ctrl/marynaknutareva`), у `npm run dev` — `local`. GitHub-режим локально вмикає `NEXT_PUBLIC_KEYSTATIC_GITHUB=1`.
 - Кейси: `content/work/<slug>/`: `index.mdoc` (поля й український текст) і `contentEn.mdoc` (англійський текст).
-- Картинки кейсів: `public/images/work/<slug>/` (обкладинка, картинка для шерингу, картинки з тексту). Теку `<slug>` Keystatic додає сам. Це виняток із правила 9: у `src/assets` вони не лежать.
+- Картинки кейсів: `public/images/work/<slug>/` (обкладинка, картинка для шерингу, картинки з тексту). Теку `<slug>` Keystatic додає сам. Картинки англійського тексту — окремо, в `public/images/work-en/<slug>/`: у спільній теці GitHub-режим не зберігає однаково названі файли. Це виняток із правила 9: у `src/assets` вони не лежать.
 - Адмінка: `src/app/(admin)/layout.tsx` і `src/app/(admin)/keystatic/`, її API в `src/app/api/keystatic/[...params]/route.ts`. Адмінка англійською.
 - GitHub-режиму потрібні `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (файли `.env*` і Vercel). Без перших трьох збірка проходить, а `/api/keystatic` віддає 503.
 - Збереження на живому сайті — це коміт прямо в `main` (гілок в адмінці не створювати), він запускає деплой. Перед локальною роботою роби `git pull`.
