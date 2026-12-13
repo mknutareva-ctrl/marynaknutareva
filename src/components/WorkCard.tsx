@@ -1,4 +1,4 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 
 export type WorkCardProps = {
@@ -6,14 +6,22 @@ export type WorkCardProps = {
   brand: string;
   /** Стан роботи в чіпі праворуч від назви, наприклад «В процесі». Без нього чіпа немає. */
   status?: string;
-  /** Що це за робота: короткий заголовок під назвою. */
-  title: string;
+  /** Що це за робота: короткий заголовок під назвою. Без нього рядка немає. */
+  title?: string;
+  /** Роль у проєкті. */
+  role?: string;
+  /** Рік роботи. Разом із роллю стоїть одним рядком: «Роль · 2026». */
+  year?: number;
+  /** Теги проєкту, чіпами під роллю. */
+  tags?: string[];
+  /** Рівень заголовка назви: `h2`, коли над картками лише H1 сторінки. */
+  headingLevel?: "h2" | "h3";
   /** Короткий опис: одне-два речення. */
   description: string;
   /** Куди веде картка. */
   href: string;
-  /** Обкладинка: картинка, імпортована з теки assets. */
-  image: StaticImageData;
+  /** Обкладинка зі справжніми розмірами файлу: імпорт з `src/assets` або `{ src, width, height }` з `public`. */
+  image: { src: string; width: number; height: number };
   /** Опис обкладинки для скрінрідерів. Порожній, якщо картинка суто декоративна. */
   imageAlt?: string;
 };
@@ -26,6 +34,10 @@ export function WorkCard({
   brand,
   status,
   title,
+  role,
+  year,
+  tags = [],
+  headingLevel: Heading = "h3",
   description,
   href,
   image,
@@ -42,23 +54,34 @@ export function WorkCard({
     >
       <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-glow">
         <Image
-          src={image}
+          src={image.src}
+          width={image.width}
+          height={image.height}
           alt={imageAlt}
-          fill
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="object-cover"
+          sizes="(min-width: 1024px) 33vw, 100vw"
+          className="absolute inset-0 size-full object-cover"
         />
       </div>
       <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="text-title text-ink group-hover:underline">{brand}</h3>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Heading className="text-title text-ink group-hover:underline">{brand}</Heading>
           {status && (
             <span className="shrink-0 rounded-full bg-line px-3 py-2 text-caption text-ink">
               {status}
             </span>
           )}
         </div>
-        <p className="text-body text-ink">{title}</p>
+        {title && <p className="text-body text-ink">{title}</p>}
+        {(role || year) && <p className="text-body text-ink">{[role, year].filter(Boolean).join(" · ")}</p>}
+        {tags.length > 0 && (
+          <ul className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li key={tag} className="rounded-full border border-line px-3 py-2 text-caption text-ink-muted">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="text-body text-ink-muted">{description}</p>
       </div>
     </Link>

@@ -11,7 +11,7 @@
 **Зміст:**
 
 - Логотип-ім'я (`logo.svg`), посилання на `/` (в EN `/en`); на головній має `aria-current="page"`, окремого вигляду активного стану в логотипа немає.
-- Навігація: «Роботи» (`/#works`), «Послуги» (`/#services`), «Про мене» (`/about`, сторінка з `docs/about.md`), «Контакти» (`/contact`, сторінка з `docs/contact.md`); в EN `/en#works`, `/en/about`, `/en/contact` і далі так само. Переходи через `next/link`. Активний пункт навігація визначає сама (`usePathname`): на `/about` «Про мене», на `/contact` «Контакти», з `aria-current="page"`; якорі «Роботи» й «Послуги» активними не стають.
+- Навігація: «Роботи» (`/work`, список кейсів), «Послуги» (`/#services`), «Про мене» (`/about`, сторінка з `docs/about.md`), «Контакти» (`/contact`, сторінка з `docs/contact.md`); в EN `/en/work`, `/en/about`, `/en/contact` і далі так само. Переходи через `next/link`. Активний пункт навігація визначає сама (`usePathname`): на `/about` «Про мене», на `/contact` «Контакти», з `aria-current="page"`; якір «Послуги» активним не стає; «Роботи» активні лише на `/work`, не на сторінці кейсу.
 - Перемикач мови UA/EN на всіх ширинах: відкриває поточну сторінку іншою мовою (`/about` ↔ `/en/about`). Перелік двомовних сторінок у `SiteShell`; з інших адрес веде на головну.
 
 **Поведінка:**
@@ -25,7 +25,7 @@
 
 ## Футер (`footer`)
 
-**Зміст:** логотип-ім'я (`logo.svg`), посилання на сторінки «Про мене» (`/about`) і «Контакти» (`/contact`), в EN `/en/about` і `/en/contact` (`Button` `link`, поле не нижче 24 px), та контакти-іконки Telegram, email, LinkedIn (`Button` `link` з іконкою з `src/assets`, назва в `aria-label`; hover — колір іконки змінюється з `accent` на `ink` (друга версія файлу `icon-*-ink.svg`)). Над вмістом тонка лінія. Посилання: Telegram `t.me/m_knutareva`, LinkedIn `linkedin.com/in/maryna-knutareva`, email `mailto:`. Копірайта, заголовка й перемикача мови у футері немає.
+**Зміст** («Роботи» у футері немає): логотип-ім'я (`logo.svg`), посилання на сторінки «Про мене» (`/about`) і «Контакти» (`/contact`), в EN `/en/about` і `/en/contact` (`Button` `link`, поле не нижче 24 px), та контакти-іконки Telegram, email, LinkedIn (`Button` `link` з іконкою з `src/assets`, назва в `aria-label`; hover — колір іконки змінюється з `accent` на `ink` (друга версія файлу `icon-*-ink.svg`)). Над вмістом тонка лінія. Посилання: Telegram `t.me/m_knutareva`, LinkedIn `linkedin.com/in/maryna-knutareva`, email `mailto:`. Копірайта, заголовка й перемикача мови у футері немає.
 
 **Поведінка:**
 

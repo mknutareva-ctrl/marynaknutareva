@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Сторінки кейсів читають файли з диска (src/lib/work.ts) і під час запиту, тож файли
+  // мають потрапити у функцію на Vercel.
+  outputFileTracingIncludes: {
+    "/work/[slug]": ["./content/work/**/*", "./public/images/work/**/*"],
+    "/en/work/[slug]": ["./content/work/**/*", "./public/images/work/**/*"],
+  },
   // `app/global-not-found.tsx`: 404 при окремих кореневих layout для UA й EN.
   experimental: {
     globalNotFound: true,

@@ -41,6 +41,19 @@ export type Content = {
     portraitAlt: string;
   };
   works: { title: string };
+  /** Тексти списку робіт і сторінки кейсу. Самі кейси лежать у Keystatic (`src/lib/work.ts`). */
+  work: {
+    all: string;
+    empty: string;
+    back: string;
+    other: string;
+    role: string;
+    year: string;
+    duration: string;
+    liveLink: string;
+    metaTitleSuffix: string;
+    statuses: Record<"design-in-progress" | "design-ready" | "in-development" | "launched", string>;
+  };
   services: { subtitle: string; title: string; items: [Service, Service, Service, Service] };
   about: { subtitle: string; title: string; text: string; link: string };
   contact: {
@@ -58,9 +71,9 @@ export type Content = {
 /** Тексти сторінки за мовою. UA дослівно з `docs/homepage.md`; EN: Послуги й «Про мене» з опису, решта за чернеткою, яку Марина погодила. */
 export const content: Record<Locale, Content> = {
   uk: {
-    // «Про мене» й «Контакти» ведуть на свої сторінки; решта окремих сторінок ще не мають, тому це якорі секцій головної (початковий / робить їх робочими всюди).
+    // «Роботи», «Про мене» й «Контакти» ведуть на свої сторінки; «Послуги» окремої сторінки не мають, тому це якір секції головної (початковий / робить його робочим усюди).
     navItems: [
-      { label: "Роботи", href: "/#works" },
+      { label: "Роботи", href: "/work" },
       { label: "Послуги", href: "/#services" },
       { label: "Про мене", href: "/about" },
       { label: "Контакти", href: "/contact" },
@@ -74,6 +87,23 @@ export const content: Record<Locale, Content> = {
       portraitAlt: "Акварельний портрет Марини Кнутарєвої",
     },
     works: { title: "Роботи" },
+    work: {
+      all: "Усі роботи →",
+      empty: "Кейси готуються. Скоро вони з'являться тут.",
+      back: "← Усі роботи",
+      other: "Інші роботи",
+      role: "Роль",
+      year: "Рік",
+      duration: "Тривалість",
+      liveLink: "Переглянути проєкт",
+      metaTitleSuffix: "Maryna Knutareva",
+      statuses: {
+        "design-in-progress": "Дизайн у процесі",
+        "design-ready": "Дизайн готовий",
+        "in-development": "У розробці",
+        launched: "Запущено",
+      },
+    },
     services: {
       subtitle: "Як я працюю",
       title: "Послуги",
@@ -212,7 +242,7 @@ export const content: Record<Locale, Content> = {
   },
   en: {
     navItems: [
-      { label: "Work", href: "/en#works" },
+      { label: "Work", href: "/en/work" },
       { label: "Services", href: "/en#services" },
       { label: "About", href: "/en/about" },
       { label: "Contact", href: "/en/contact" },
@@ -226,6 +256,23 @@ export const content: Record<Locale, Content> = {
       portraitAlt: "Watercolour portrait of Maryna Knutareva",
     },
     works: { title: "Work" },
+    work: {
+      all: "All work →",
+      empty: "Case studies are on the way.",
+      back: "← All work",
+      other: "Other work",
+      role: "Role",
+      year: "Year",
+      duration: "Duration",
+      liveLink: "View the project",
+      metaTitleSuffix: "Maryna Knutareva",
+      statuses: {
+        "design-in-progress": "Design in progress",
+        "design-ready": "Design ready",
+        "in-development": "In development",
+        launched: "Launched",
+      },
+    },
     services: {
       subtitle: "How I work",
       title: "Services",

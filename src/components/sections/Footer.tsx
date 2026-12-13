@@ -24,7 +24,7 @@ const contacts = [
  * На 375 усе по центру один під одним, від 768 в один рядок.
  */
 export function Footer({ locale = "uk" }: { locale?: Locale }) {
-  const pages = content[locale].navItems.filter((item) => !item.href.includes("#"));
+  const pages = content[locale].navItems.filter((item) => !item.href.includes("#") && !item.href.endsWith("/work"));
   return (
     <footer
       id="footer"

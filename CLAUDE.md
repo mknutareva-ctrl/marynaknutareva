@@ -68,7 +68,7 @@
 | --- | --- | --- |
 | `Button` | `variant`: `primary` / `secondary` / `link` (текст без заливки, стрілку `→` додають у текст); `size`: `md` / `lg`; з `href` це посилання (`next/link`), з `newTab` воно відкривається в новій вкладці | hover, focus, disabled (`disabled` + `disabledReason`) |
 | `FormField` | `label` (обов'язковий), `error` (перед текстом прихований префікс «Помилка:», інший текст через `errorPrefix`), `id` (власний, id помилки `<id>-error`), `multiline` (+ `rows`, за замовчуванням 4) дає `<textarea>`, решта пропсів `<input>` / `<textarea>`, зокрема `autoComplete` | hover, focus, disabled, error |
-| `WorkCard` | `brand`, `title`, `description`, `href`, `image`, необов'язкові `status`, `imageAlt` | hover, focus (уся картка є посиланням) |
+| `WorkCard` | `brand`, `description`, `href`, `image` (`{ src, width, height }`), необов'язкові `title`, `role`, `year`, `tags`, `status`, `imageAlt`, `headingLevel` | hover, focus (уся картка є посиланням) |
 | `Navigation` | `items`, `label`, `menuLabel`; активний пункт сам визначає через `usePathname`; до 1024 згортається в кнопку-іконку «Меню» (disclosure), її закривають Esc, вибір пункту й зміна адреси; поля натискання кнопки й пунктів від 44px. Той самий файл дає `NavigationHomeLink` (ім'я-логотип) | hover, focus, active (`aria-current="page"`), меню відкрите / закрите |
 | `Header` | `name`, `items`, `language` (`UA` / `EN`), `languageHrefs` (адреси поточної сторінки обома мовами); логотип, навігація, перемикач мови | hover, focus, активна мова |
 | `RoleChip` | `children` (назва ролі) | не інтерактивний |
@@ -106,7 +106,7 @@
 - Посилання-логотип у шапці без hover: лише focus.
 - Службові утиліти поза `@theme`: `z-10`, `z-20`, `opacity-50`, `bg-surface-header/80`, `outline-2 outline-offset-2`, `underline-offset-4`, `sr-only` (візуально прихований текст для скрінрідера, префікс «Помилка:» у `FormField`, поле-пастка від ботів у формі заявки), `resize-y` (розтягування багаторядкового поля).
 - Відступи поза набором нічим не блокуються (Tailwind 4 це не дозволяє): правило тримається на цьому файлі й аудиті, лінтера немає.
-- Двомовність: `/` (UA) і `/en` (EN) збирає один компонент `HomePage` (`src/components/sections/HomePage.tsx`) з тих самих секцій; кожна секція приймає `locale` (`uk` за замовчуванням). Тексти сторінки лежать у `src/lib/content.ts`, тексти форми в `src/lib/contact-form.ts`. EN для Послуг і «Про мене» дослівно з `docs/homepage.md`, решта EN-текстів складена як чернетка, яку Марина погодила; змінюючи текст, правити обидві мови. Секція «Роботи» поки лише із заголовком.
+- Двомовність: `/` (UA) і `/en` (EN) збирає один компонент `HomePage` (`src/components/sections/HomePage.tsx`) з тих самих секцій; кожна секція приймає `locale` (`uk` за замовчуванням). Тексти сторінки лежать у `src/lib/content.ts`, тексти форми в `src/lib/contact-form.ts`. EN для Послуг і «Про мене» дослівно з `docs/homepage.md`, решта EN-текстів складена як чернетка, яку Марина погодила; змінюючи текст, правити обидві мови. Тексти списку робіт і сторінки кейсу теж у `content.ts` (`work`).
 
 ## Кейси (Keystatic)
 
@@ -116,7 +116,11 @@
 - Адмінка: `src/app/(admin)/layout.tsx` і `src/app/(admin)/keystatic/`, її API в `src/app/api/keystatic/[...params]/route.ts`. Адмінка англійською.
 - Поки сховище `local`, адмінка працює лише в `npm run dev`: у продакшн-збірці `/keystatic` і `/api/keystatic` віддають 404 (`rewrites` → `beforeFiles` у `next.config.ts`). Підключаючи GitHub, це прибрати.
 - Slug вводиться окремим полем: лише `a-z`, `0-9` і дефіс.
-- Сайт кейси поки не показує.
+- Сайт показує лише опубліковані кейси (без `draft`), за полем `order`. Читає їх тільки `src/lib/work.ts` (`getWorks`, `getWork`): іншими шляхами кейси не брати, щоб чернетки не просочилися.
+- Сторінки: `/work`, `/work/[slug]` і `/en/work`, `/en/work/[slug]` (секції `WorkPage`, `CasePage`); блок на головній `Works` показує перші три. Чернетка за прямою адресою віддає 404.
+- Без жодного опублікованого кейсу `generateStaticParams` віддає заглушку `_none` (з Cache Components порожній масив ламає збірку).
+- Розміри картинок для `next/image` читаються з файлів (`sharp`). Текст кейсу малює `CaseBody` (Markdoc); новий тип блоку з редактора (таблиця, код) потребує там свого оформлення.
+- Нові та змінені кейси з'являються на опублікованому сайті лише після деплою.
 
 ## Форма заявки
 
