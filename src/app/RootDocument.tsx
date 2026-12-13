@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { SiteShell } from "@/components/sections/SiteShell";
 import { manrope } from "./fonts";
 import "./globals.css";
@@ -12,6 +13,7 @@ export function RootDocument({ lang, children }: { lang: "uk" | "en"; children: 
     <html lang={lang} className={manrope.variable}>
       <body>
         <SiteShell>{children}</SiteShell>
+        <PreviewBanner locale={lang} />
       </body>
     </html>
   );

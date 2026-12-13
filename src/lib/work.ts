@@ -36,18 +36,26 @@ function keepFresh() {
   else cacheLife("max");
 }
 
-async function readImage(src: string): Promise<WorkImage> {
-  // Файл читається в пам'ять: зі шляхом sharp тримав би його відкритим, і на Windows
-  // картинку не вдалося б замінити чи видалити, поки працює `npm run dev`.
-  const file = path.join(process.cwd(), "public", decodeURI(src));
-  const { width, height, orientation = 1 } = await sharp(await readFile(file)).metadata();
+/** Звідки брати картинку: з диска (сайт) або з GitHub (превʼю, `src/lib/preview.ts`). */
+export type ImageLoader = (src: string) => Promise<WorkImage>;
+
+/** Адреса й розміри картинки за вмістом файлу. */
+export async function measureImage(url: string, file: Uint8Array): Promise<WorkImage> {
+  const { width, height, orientation = 1 } = await sharp(file).metadata();
   // EXIF-орієнтація 5–8 означає, що картинку показують повернутою на 90°.
-  // Оптимізатор Next не знаходить файл, якщо в назві лишити `+` (а також `#` чи `?`) некодованим.
-  const url = src.replace(/[+#?]/g, encodeURIComponent);
   return orientation >= 5 ? { src: url, width: height, height: width } : { src: url, width, height };
 }
 
-/** Лише опубліковані кейси, за полем «Order». Єдине місце, де сайт читає кейси: чернетки відсіюються тут. */
+export async function readImage(src: string): Promise<WorkImage> {
+  // Файл читається в пам'ять: зі шляхом sharp тримав би його відкритим, і на Windows
+  // картинку не вдалося б замінити чи видалити, поки працює `npm run dev`.
+  const file = path.join(process.cwd(), "public", decodeURI(src));
+  // Оптимізатор Next не знаходить файл, якщо в назві лишити `+` (а також `#` чи `?`) некодованим.
+  const url = src.replace(/[+#?]/g, encodeURIComponent);
+  return measureImage(url, await readFile(file));
+}
+
+/** Лише опубліковані кейси, за полем «Order». Відвідувачам кейси читаються лише тут: чернетки відсіюються. Виняток один — превʼю. */
 async function readPublished() {
   const all = await reader.collections.work.all();
   return all
@@ -55,9 +63,9 @@ async function readPublished() {
     .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0) || a.slug.localeCompare(b.slug));
 }
 
-type Entry = Awaited<ReturnType<typeof readPublished>>[number]["entry"];
+export type Entry = Awaited<ReturnType<typeof readPublished>>[number]["entry"];
 
-async function toWork(slug: string, entry: Entry, locale: Locale): Promise<Work> {
+async function toWork(slug: string, entry: Entry, locale: Locale, loadImage: ImageLoader): Promise<Work> {
   const en = locale === "en";
   return {
     slug,
@@ -69,9 +77,9 @@ async function toWork(slug: string, entry: Entry, locale: Locale): Promise<Work>
     status: content[locale].work.statuses[entry.status],
     duration: en ? entry.durationEn : entry.durationUk,
     link: entry.link,
-    cover: await readImage(entry.cover),
+    cover: await loadImage(entry.cover),
     coverAlt: en ? entry.coverAltEn : entry.coverAltUk,
-    og: entry.og ? await readImage(entry.og) : null,
+    og: entry.og ? await loadImage(entry.og) : null,
   };
 }
 
@@ -79,7 +87,7 @@ export async function getWorks(locale: Locale): Promise<Work[]> {
   "use cache";
   keepFresh();
   const published = await readPublished();
-  return Promise.all(published.map(({ slug, entry }) => toWork(slug, entry, locale)));
+  return Promise.all(published.map(({ slug, entry }) => toWork(slug, entry, locale, readImage)));
 }
 
 /** Опублікований кейс із текстом, або `null`: чернетки й неіснуючі адреси. */
@@ -87,14 +95,22 @@ export async function getWork(slug: string, locale: Locale): Promise<WorkWithCon
   "use cache";
   keepFresh();
   const found = (await readPublished()).find((item) => item.slug === slug);
-  if (!found) return null;
+  return found ? buildWork(slug, found.entry, locale, readImage) : null;
+}
 
-  const { node } = await (locale === "en" ? found.entry.contentEn() : found.entry.contentUk());
+/** Кейс разом із текстом. Чернетки тут не перевіряються: це роблять ті, хто викликає. */
+export async function buildWork(
+  slug: string,
+  entry: Entry,
+  locale: Locale,
+  loadImage: ImageLoader,
+): Promise<WorkWithContent> {
+  const { node } = await (locale === "en" ? entry.contentEn() : entry.contentUk());
 
   // Розміри кожної картинки з тексту читаються з файлу й ідуть атрибутами в дерево.
   const sizes = new Map<string, WorkImage>();
   for (const child of node.walk()) {
-    if (child.type === "image") sizes.set(child.attributes.src, await readImage(child.attributes.src));
+    if (child.type === "image") sizes.set(child.attributes.src, await loadImage(child.attributes.src));
   }
 
   const markdocConfig: Config = {
@@ -137,7 +153,7 @@ export async function getWork(slug: string, locale: Locale): Promise<WorkWithCon
 
   // Дерево з класів Markdoc → прості об'єкти, щоб їх можна було покласти в кеш.
   const body = JSON.parse(JSON.stringify(Markdoc.transform(node, markdocConfig))) as RenderableTreeNode;
-  return { ...(await toWork(slug, found.entry, locale)), body };
+  return { ...(await toWork(slug, entry, locale, loadImage)), body };
 }
 
 /**

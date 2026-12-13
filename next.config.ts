@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   // мають потрапити у функцію на Vercel. Ключі це шаблони picomatch, тому дужки екрановані:
   // без цього файли не потрапляють, і боти месенджерів (для них сторінка рендериться під час запиту) отримують 404.
   outputFileTracingIncludes: {
+    // У превʼю всі сторінки рендеряться під час запиту, тож списки робіт теж читають файли. Ключ «/»
+    // підходить кожному маршруту; тексти й обкладинки невеликі.
+    "/": ["./content/work/**/*", "./public/images/work/**/*"],
     "/work/\\[slug\\]": ["./content/work/**/*", "./public/images/work/**/*", "./public/images/work-uk/**/*", "./public/images/work-en/**/*"],
     "/en/work/\\[slug\\]": ["./content/work/**/*", "./public/images/work/**/*", "./public/images/work-uk/**/*", "./public/images/work-en/**/*"],
   },

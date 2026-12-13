@@ -2,17 +2,18 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
 import { content, type Locale } from "@/lib/content";
-import { getWork, getWorks } from "@/lib/work";
+import { getCase, isPreviewImage } from "@/lib/preview";
+import { getWorks } from "@/lib/work";
 import { CaseBody } from "./CaseBody";
 import { Section } from "./Section";
 import { WorkGrid } from "./WorkGrid";
 
 /**
  * Сторінка одного кейсу: `/work/[slug]` і `/en/work/[slug]`. Назва з описом, обкладинка на всю
- * ширину, далі текст із картинками й праворуч картка з роллю, роком і тегами (до 1024 картка перед текстом) й унизу «Інші роботи». Чернетка чи неіснуюча адреса — 404.
+ * ширину, далі текст із картинками й праворуч картка з роллю, роком і тегами (до 1024 картка перед текстом) й унизу «Інші роботи». Чернетка чи неіснуюча адреса — 404 (чернетку видно лише в превʼю).
  */
 export async function CasePage({ slug, locale }: { slug: string; locale: Locale }) {
-  const work = await getWork(slug, locale);
+  const work = await getCase(slug, locale);
   if (!work) notFound();
 
   const text = content[locale].work;
@@ -46,6 +47,7 @@ export async function CasePage({ slug, locale }: { slug: string; locale: Locale 
             height={work.cover.height}
             alt={work.coverAlt}
             priority
+            unoptimized={isPreviewImage(work.cover.src)}
             sizes="(min-width: 1440px) 1296px, 100vw"
             className="h-auto w-full rounded-card"
           />

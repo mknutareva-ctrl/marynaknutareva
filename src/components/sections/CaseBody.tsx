@@ -31,6 +31,8 @@ const components = {
       alt={alt}
       width={width}
       height={height}
+      // Картинки превʼю віддає `/preview/image` лише з cookie, а оптимізатор Next її не передає.
+      unoptimized={src.startsWith("/preview/")}
       sizes="(min-width: 1024px) 864px, 100vw"
       className="mx-auto my-4 block h-auto max-w-full rounded-card"
     />

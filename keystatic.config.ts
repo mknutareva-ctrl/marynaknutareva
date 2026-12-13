@@ -43,6 +43,8 @@ export default config({
       entryLayout: "content",
       format: { contentField: "contentUk" },
       columns: ["order", "draft"],
+      // Кнопка превʼю в редакторі кейсу: показує збережену версію, зокрема чернетку.
+      previewUrl: "/preview/start?slug={slug}",
       // Порядок полів у формі: тексти кейсу, картинки, наприкінці порядок і чернетка.
       schema: {
         titleUk: fields.text({

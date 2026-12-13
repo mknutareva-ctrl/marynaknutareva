@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { CasePage } from "@/components/sections/CasePage";
 import { content } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
-import { getWork, getWorkParams } from "@/lib/work";
+import { getCase } from "@/lib/preview";
+import { getWorkParams } from "@/lib/work";
 
 // Чернетки й неіснуючі адреси мають віддавати справжній статус 404: ensureStatic змушує дочекатися
 // готової сторінки, а не віддавати спершу заготовку з кодом 200. Перевірка
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/en/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const work = await getWork(slug, "en");
+  const work = await getCase(slug, "en");
   if (!work) return {};
   return pageMetadata({
     locale: "en",
