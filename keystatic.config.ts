@@ -6,6 +6,12 @@ const workImages = {
   publicPath: "/images/work/",
 } as const;
 
+const tag = fields.text({
+  label: "Tag",
+  description: "One word or short phrase. Example: «Вебсайт» or “website”.",
+  validation: { isRequired: true },
+});
+
 export default config({
   // Локальний режим: адмінка пише файли прямо в проєкт. GitHub підключимо пізніше.
   storage: { kind: "local" },
@@ -19,23 +25,24 @@ export default config({
       entryLayout: "content",
       format: { contentField: "contentUk" },
       columns: ["order", "draft"],
+      // Порядок полів у формі: тексти кейсу, картинки, наприкінці порядок і чернетка.
       schema: {
         titleUk: fields.text({
           label: "Title (Ukrainian)",
           description:
-            "Heading of the card and the case page. For a study project, add «(навчальний проєкт)» at the end.",
+            "Heading of the card and the case page, in Ukrainian. For a study project, add «(навчальний проєкт)» at the end. Example: «dr. OLENA: сайт спеціаліста з Longevity».",
           validation: { isRequired: true },
         }),
         titleEn: fields.text({
           label: "Title (English)",
           description:
-            "The same heading for the English site. For a study project, add “(learning project)” at the end.",
+            "The same heading in English. For a study project, add “(learning project)” at the end. Example: “dr. OLENA: website for a longevity specialist”.",
           validation: { isRequired: true },
         }),
         slug: fields.text({
           label: "Page address (slug)",
           description:
-            "The end of the page link, for example dr-olena gives /work/dr-olena. The same for both languages. Use only small Latin letters, digits and hyphens. Do not add “study project” here.",
+            "The end of the page link, the same for both languages. Small Latin letters, digits and hyphens only. Do not add “study project”. Example: dr-olena gives /work/dr-olena.",
           validation: {
             isRequired: true,
             pattern: {
@@ -44,19 +51,9 @@ export default config({
             },
           },
         }),
-        roleUk: fields.text({
-          label: "Your role (Ukrainian)",
-          description: "What exactly you did in the project, for example «UX/UI-дизайнерка (End-to-End)».",
-          validation: { isRequired: true },
-        }),
-        roleEn: fields.text({
-          label: "Your role (English)",
-          description: "For example “UX/UI designer (End-to-End)”.",
-          validation: { isRequired: true },
-        }),
         sphere: fields.select({
           label: "Field",
-          description: "Shown above the title on the card and used for filtering.",
+          description: "Pick the area of the project. Not shown on the site yet. Example: Health & longevity.",
           options: [
             { label: "Health & longevity", value: "health" },
             { label: "Beauty & care", value: "beauty" },
@@ -66,8 +63,8 @@ export default config({
           defaultValue: "health",
         }),
         status: fields.select({
-          label: "Status",
-          description: "The label on the card and the case page.",
+          label: "Project status",
+          description: "Pick the current stage. It is shown on the card and the case page. Example: In development.",
           options: [
             { label: "Design in progress", value: "design-in-progress" },
             { label: "Design ready", value: "design-ready" },
@@ -78,95 +75,101 @@ export default config({
         }),
         year: fields.integer({
           label: "Year",
-          description: "When the work was done, for example 2026.",
+          description: "The year the work was done, four digits. Example: 2026.",
           validation: { isRequired: true },
         }),
-        order: fields.integer({
-          label: "Order",
+        durationUk: fields.text({
+          label: "Duration (Ukrainian)",
+          description: "Optional. How long your work took, in Ukrainian. Example: «2 місяці».",
+        }),
+        durationEn: fields.text({
+          label: "Duration (English)",
+          description: "Optional. The same in English. Example: “2 months”.",
+        }),
+        roleUk: fields.text({
+          label: "Your role (Ukrainian)",
+          description: "What you did in the project, in Ukrainian. Example: «UX/UI-дизайнерка».",
+          validation: { isRequired: true },
+        }),
+        roleEn: fields.text({
+          label: "Your role (English)",
+          description: "The same in English. Example: “UX/UI designer”.",
+          validation: { isRequired: true },
+        }),
+        topicsUk: fields.array(tag, {
+          label: "Tags (Ukrainian)",
           description:
-            "Place of this work in the list: 1 comes first. Check that no other work has the same number.",
-          validation: { isRequired: true },
+            "Short words about the project, one per item. Shown on the card and the case page. Example: «Вебсайт», «Здоров'я».",
+          itemLabel: (props) => props.value,
         }),
-        topicsUk: fields.array(
-          fields.text({ label: "Tag", validation: { isRequired: true } }),
-          {
-            label: "Tags (Ukrainian)",
-            description:
-              "Shown on the card. One tag per line, for example «сайт», «лендінг», «інтернет-магазин», «платформа».",
-            itemLabel: (props) => props.value,
-          },
-        ),
-        topicsEn: fields.array(
-          fields.text({ label: "Tag", validation: { isRequired: true } }),
-          {
-            label: "Tags (English)",
-            description:
-              "The same tags for the English site, for example “website”, “landing page”, “online store”, “platform”.",
-            itemLabel: (props) => props.value,
-          },
-        ),
+        topicsEn: fields.array(tag, {
+          label: "Tags (English)",
+          description: "The same tags in English, in the same order. Example: “website”, “health”.",
+          itemLabel: (props) => props.value,
+        }),
         summaryUk: fields.text({
           label: "Short description (Ukrainian)",
-          description: "Up to 160 characters. Shown on the card and in search results.",
+          description:
+            "One or two sentences, up to 160 characters. Shown on the card, the case page and in search results. Example: «Структура й дизайн сайту для продажу консультацій спеціаліста з Longevity».",
           multiline: true,
           validation: { isRequired: true, length: { max: 160 } },
         }),
         summaryEn: fields.text({
           label: "Short description (English)",
-          description: "Up to 160 characters. Shown on the card and in search results.",
+          description:
+            "The same in English, up to 160 characters. Example: “Structure and design of a website for selling longevity consultations”.",
           multiline: true,
           validation: { isRequired: true, length: { max: 160 } },
         }),
-        durationUk: fields.text({
-          label: "Duration (Ukrainian)",
-          description: "Optional, for example «2 місяці».",
+        link: fields.url({
+          label: "Project link",
+          description:
+            "Optional. Full address of the live website or Figma prototype, if you are allowed to show it. Example: https://example.com.",
         }),
-        durationEn: fields.text({
-          label: "Duration (English)",
-          description: "Optional, for example “2 months”.",
+        contentUk: fields.markdoc({
+          label: "Case text (Ukrainian)",
+          description:
+            "The task, your contribution and process, the solution. Add pictures as WebP. Example: «**Задача.** Створити сайт для продажу консультацій».",
+          options: { image: workImages },
+        }),
+        contentEn: fields.markdoc({
+          label: "Case text (English)",
+          description:
+            "The same text in English. Add pictures as WebP; if a picture differs from the Ukrainian one, give its file a different name. Example: “**Task.** Create a website for selling consultations.”",
+          options: { image: workImages },
         }),
         cover: fields.image({
           label: "Cover picture",
-          description: "The picture on the card.",
+          description: "The picture on the card and the case page. WebP, best in 4:3. Example: cover.webp, 1600 × 1200.",
           ...workImages,
           validation: { isRequired: true },
         }),
         coverAltUk: fields.text({
           label: "Cover description (Ukrainian)",
           description:
-            "Say in words what is in the picture. Read aloud by screen readers and shown if the picture does not load.",
+            "Say what is in the picture; screen readers read it aloud. Example: «Макет сайту dr. OLENA на ноутбуці».",
           validation: { isRequired: true },
         }),
         coverAltEn: fields.text({
           label: "Cover description (English)",
-          description: "The same description in English.",
+          description: "The same description in English. Example: “dr. OLENA website mockup on a laptop”.",
           validation: { isRequired: true },
-        }),
-        link: fields.url({
-          label: "Link",
-          description: "Optional. The live website or a Figma prototype, if you are allowed to show it.",
         }),
         og: fields.image({
           label: "Sharing picture",
           description:
-            "Optional. What people see when the link is sent in a messenger. If empty, the shared site picture is used.",
+            "Optional. Shown when the link is sent in a messenger. JPG or PNG. Example: og.png, 1200 × 630. If empty, the shared site picture is used.",
           ...workImages,
+        }),
+        order: fields.integer({
+          label: "Order in the list",
+          description: "A whole number, 1 comes first. Do not repeat another work's number. Example: 1.",
+          validation: { isRequired: true },
         }),
         draft: fields.checkbox({
           label: "Draft",
-          description: "Tick to keep this work hidden from the site.",
+          description: "Tick to hide this work from the site. Example: tick it while the text is not ready.",
           defaultValue: false,
-        }),
-        contentUk: fields.markdoc({
-          label: "Case text (Ukrainian)",
-          description: "For the Ukrainian site: the task, your contribution and process, the solution.",
-          options: { image: workImages },
-        }),
-        contentEn: fields.markdoc({
-          label: "Case text (English)",
-          description:
-            "For the English site. If a picture here differs from one in the Ukrainian text, give its file a different name.",
-          options: { image: workImages },
         }),
       },
     }),
