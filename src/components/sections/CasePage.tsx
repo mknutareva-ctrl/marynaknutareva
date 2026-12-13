@@ -8,8 +8,8 @@ import { Section } from "./Section";
 import { WorkGrid } from "./WorkGrid";
 
 /**
- * Сторінка одного кейсу: `/work/[slug]` і `/en/work/[slug]`. Назва, роль, рік, обкладинка,
- * текст із картинками й унизу «Інші роботи». Чернетка чи неіснуюча адреса — 404.
+ * Сторінка одного кейсу: `/work/[slug]` і `/en/work/[slug]`. Назва з описом, праворуч картка
+ * з роллю, роком і тегами (до 1024 під описом), обкладинка на всю ширину, текст із картинками й унизу «Інші роботи». Чернетка чи неіснуюча адреса — 404.
  */
 export async function CasePage({ slug, locale }: { slug: string; locale: Locale }) {
   const work = await getWork(slug, locale);
@@ -27,46 +27,53 @@ export async function CasePage({ slug, locale }: { slug: string; locale: Locale 
     <>
       <article className="px-4 pt-8 md:px-8 lg:px-page-x lg:pt-page-x">
         <div className="mx-auto flex max-w-page flex-col gap-8">
-          <div className="flex w-full flex-col gap-8 lg:mx-auto lg:w-2/3">
-            <header className="flex flex-col items-start gap-4">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
+            <header className="flex min-w-0 flex-col items-start gap-4 lg:flex-1">
               <Button href={locale === "en" ? "/en/work" : "/work"} variant="link">
                 {text.back}
               </Button>
               <span className="rounded-full bg-line px-3 py-2 text-caption">{work.status}</span>
               <h1 className="text-heading wrap-break-word lg:text-display-sm">{work.title}</h1>
               <p className="text-lead">{work.summary}</p>
-              <dl className="flex flex-wrap gap-6">
-                {facts.map((fact) => (
-                  <div key={fact.label} className="flex flex-col gap-2">
-                    <dt className="text-caption text-ink-muted uppercase">{fact.label}</dt>
-                    <dd className="text-body">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              {work.tags.length > 0 && (
-                <ul className="flex flex-wrap gap-2">
-                  {work.tags.map((tag) => (
-                    <li key={tag} className="rounded-full border border-line px-3 py-2 text-caption text-ink-muted">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              )}
               {work.link && (
                 <Button href={work.link} variant="secondary" newTab>
                   {text.liveLink}
                 </Button>
               )}
             </header>
-            <Image
-              src={work.cover.src}
-              width={work.cover.width}
-              height={work.cover.height}
-              alt={work.coverAlt}
-              priority
-              sizes="(min-width: 1024px) 864px, 100vw"
-              className="mx-auto h-auto max-w-full rounded-card"
-            />
+            <dl className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6 lg:w-1/3 lg:shrink-0">
+              {facts.map((fact) => (
+                <div key={fact.label} className="flex flex-col gap-2 border-b border-line pb-4 last:border-b-0 last:pb-0">
+                  <dt className="text-caption text-ink-muted uppercase">{fact.label}</dt>
+                  <dd className="text-body">{fact.value}</dd>
+                </div>
+              ))}
+              {work.tags.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <dt className="text-caption text-ink-muted uppercase">{text.tags}</dt>
+                  <dd>
+                    <ul className="flex flex-wrap gap-2">
+                      {work.tags.map((tag) => (
+                        <li key={tag} className="rounded-full border border-line px-3 py-2 text-caption text-ink-muted">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+          <Image
+            src={work.cover.src}
+            width={work.cover.width}
+            height={work.cover.height}
+            alt={work.coverAlt}
+            priority
+            sizes="(min-width: 1440px) 1296px, 100vw"
+            className="h-auto w-full rounded-card"
+          />
+          <div className="w-full lg:mx-auto lg:w-2/3">
             <CaseBody body={work.body} />
           </div>
         </div>

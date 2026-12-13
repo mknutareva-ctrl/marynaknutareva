@@ -50,6 +50,7 @@ export type Content = {
     role: string;
     year: string;
     duration: string;
+    tags: string;
     liveLink: string;
     metaTitleSuffix: string;
     statuses: Record<"design-in-progress" | "design-ready" | "in-development" | "launched", string>;
@@ -95,6 +96,7 @@ export const content: Record<Locale, Content> = {
       role: "Роль",
       year: "Рік",
       duration: "Тривалість",
+      tags: "Теги",
       liveLink: "Переглянути проєкт",
       metaTitleSuffix: "Maryna Knutareva",
       statuses: {
@@ -264,6 +266,7 @@ export const content: Record<Locale, Content> = {
       role: "Role",
       year: "Year",
       duration: "Duration",
+      tags: "Tags",
       liveLink: "View the project",
       metaTitleSuffix: "Maryna Knutareva",
       statuses: {
