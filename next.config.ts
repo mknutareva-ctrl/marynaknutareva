@@ -5,10 +5,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // Сторінки кейсів читають файли з диска (src/lib/work.ts) і під час запиту, тож файли
-  // мають потрапити у функцію на Vercel.
+  // мають потрапити у функцію на Vercel. Ключі це шаблони picomatch, тому дужки екрановані:
+  // без цього файли не потрапляють, і боти месенджерів (для них сторінка рендериться під час запиту) отримують 404.
   outputFileTracingIncludes: {
-    "/work/[slug]": ["./content/work/**/*", "./public/images/work/**/*"],
-    "/en/work/[slug]": ["./content/work/**/*", "./public/images/work/**/*"],
+    "/work/\\[slug\\]": ["./content/work/**/*", "./public/images/work/**/*"],
+    "/en/work/\\[slug\\]": ["./content/work/**/*", "./public/images/work/**/*"],
   },
   // `app/global-not-found.tsx`: 404 при окремих кореневих layout для UA й EN.
   experimental: {
