@@ -8,7 +8,7 @@
 
 - Next.js (App Router), TypeScript, Tailwind CSS 4 (токени в `@theme`, без `tailwind.config`).
 - Шрифт: Manrope через `next/font`, файл `src/app/fonts.ts`, утиліта `font-sans`.
-- CMS: Keystatic у локальному режимі, адмінка `/keystatic` (див. «Кейси (Keystatic)»).
+- CMS: Keystatic (на сайті GitHub-режим, локально файли проєкту), адмінка `/keystatic` (див. «Кейси (Keystatic)»).
 - Команди: `npm run dev` (сайт), `npm run storybook` (порт 6006), `npm run build-storybook`, `npm run lint`.
 
 ## Робота з Git
@@ -110,11 +110,12 @@
 
 ## Кейси (Keystatic)
 
-- Конфіг: `keystatic.config.ts` у корені (колекція `work`, сховище `local`; GitHub підключимо пізніше).
+- Конфіг: `keystatic.config.ts` у корені (колекція `work`). Сховище: у продакшн-збірці `github` (`mknutareva-ctrl/marynaknutareva`), у `npm run dev` — `local`. GitHub-режим локально вмикає `NEXT_PUBLIC_KEYSTATIC_GITHUB=1`.
 - Кейси: `content/work/<slug>/`: `index.mdoc` (поля й український текст) і `contentEn.mdoc` (англійський текст).
 - Картинки кейсів: `public/images/work/<slug>/` (обкладинка, картинка для шерингу, картинки з тексту). Теку `<slug>` Keystatic додає сам. Це виняток із правила 9: у `src/assets` вони не лежать.
 - Адмінка: `src/app/(admin)/layout.tsx` і `src/app/(admin)/keystatic/`, її API в `src/app/api/keystatic/[...params]/route.ts`. Адмінка англійською.
-- Поки сховище `local`, адмінка працює лише в `npm run dev`: у продакшн-збірці `/keystatic` і `/api/keystatic` віддають 404 (`rewrites` → `beforeFiles` у `next.config.ts`). Підключаючи GitHub, це прибрати.
+- GitHub-режиму потрібні `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (файли `.env*` і Vercel). Без перших трьох збірка проходить, а `/api/keystatic` віддає 503.
+- Збереження на живому сайті — це коміт прямо в `main` (гілок в адмінці не створювати), він запускає деплой. Перед локальною роботою роби `git pull`.
 - Slug вводиться окремим полем: лише `a-z`, `0-9` і дефіс.
 - Сайт показує лише опубліковані кейси (без `draft`), за полем `order`. Читає їх тільки `src/lib/work.ts` (`getWorks`, `getWork`): іншими шляхами кейси не брати, щоб чернетки не просочилися.
 - Сторінки: `/work`, `/work/[slug]` і `/en/work`, `/en/work/[slug]` (секції `WorkPage`, `CasePage`); блок на головній `Works` показує перші три. Чернетка за прямою адресою віддає 404.

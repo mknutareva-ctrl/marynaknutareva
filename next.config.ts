@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Вхід через GitHub локально повертає на 127.0.0.1, а не на localhost.
+  allowedDevOrigins: ["127.0.0.1"],
   // Сторінки кейсів читають файли з диска (src/lib/work.ts) і під час запиту, тож файли
   // мають потрапити у функцію на Vercel. Ключі це шаблони picomatch, тому дужки екрановані:
   // без цього файли не потрапляють, і боти месенджерів (для них сторінка рендериться під час запиту) отримують 404.
@@ -30,16 +32,7 @@ const nextConfig: NextConfig = {
   // fallback спрацьовує лише тоді, коли не знайдено ні сторінки, ні файлу.
   async rewrites() {
     return {
-      // Keystatic у локальному режимі не має входу, тому в продакшн-збірці адмінку
-      // та її API закрито (404). Працює лише в `npm run dev`. Прибрати, коли
-      // сховище перейде на GitHub.
-      beforeFiles:
-        process.env.NODE_ENV === "production"
-          ? [
-              { source: "/keystatic/:path*", destination: "/_closed" },
-              { source: "/api/keystatic/:path*", destination: "/_closed" },
-            ]
-          : [],
+      beforeFiles: [],
       afterFiles: [],
       fallback: [{ source: "/en/:path+", destination: "/en/page-not-found" }],
     };

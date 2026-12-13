@@ -12,9 +12,16 @@ const tag = fields.text({
   validation: { isRequired: true },
 });
 
+// На живому сайті (продакшн-збірка) адмінка зберігає прямо в репозиторій на GitHub.
+// У `npm run dev` пише файли в проєкт, а GitHub-режим вмикається змінною
+// NEXT_PUBLIC_KEYSTATIC_GITHUB=1. Обидві змінні Next підставляє і в клієнтський код.
+const useGitHub =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  // Локальний режим: адмінка пише файли прямо в проєкт. GitHub підключимо пізніше.
-  storage: { kind: "local" },
+  storage: useGitHub
+    ? { kind: "github", repo: "mknutareva-ctrl/marynaknutareva" }
+    : { kind: "local" },
   locale: "en-US",
   collections: {
     work: collection({
