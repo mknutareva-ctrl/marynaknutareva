@@ -1,13 +1,17 @@
 import { collection, config, fields } from "@keystatic/core";
 
-/** Картинки кейсу. Теку з slug кейсу Keystatic додає сам. */
+/** Обкладинка й картинка для шерингу. Теку з slug кейсу Keystatic додає сам. */
 const workImages = {
   directory: "public/images/work",
   publicPath: "/images/work/",
 } as const;
 
-// Картинки англійського тексту лежать окремо. У спільній теці однакові назви файлів дають два
-// однакові шляхи в коміті, і GitHub відхиляє збереження.
+// Картинки кожного тексту лежать окремо. У спільній теці однакові назви файлів (зокрема cover чи
+// og) дають два однакові шляхи в коміті, і GitHub відхиляє збереження.
+const workImagesUk = {
+  directory: "public/images/work-uk",
+  publicPath: "/images/work-uk/",
+} as const;
 const workImagesEn = {
   directory: "public/images/work-en",
   publicPath: "/images/work-en/",
@@ -144,7 +148,7 @@ export default config({
           label: "Case text (Ukrainian)",
           description:
             "The task, your contribution and process, the solution. Add pictures as WebP. Example: «**Задача.** Створити сайт для продажу консультацій».",
-          options: { image: workImages },
+          options: { image: workImagesUk },
         }),
         contentEn: fields.markdoc({
           label: "Case text (English)",
