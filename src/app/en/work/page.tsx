@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { WorkPage } from "@/components/sections/WorkPage";
-import { content } from "@/lib/content";
+import { worksMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: `${content.en.works.title} — ${content.en.work.metaTitleSuffix}`,
-};
+export const metadata: Metadata = worksMetadata("en");
 
 export default function Work() {
   return <WorkPage locale="en" />;

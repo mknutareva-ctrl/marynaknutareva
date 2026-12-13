@@ -149,7 +149,7 @@ export default config({
         og: fields.image({
           label: "Sharing picture",
           description:
-            "Optional. What people see when the link is sent in a messenger. If empty, the cover picture is used.",
+            "Optional. What people see when the link is sent in a messenger. If empty, the shared site picture is used.",
           ...workImages,
         }),
         draft: fields.checkbox({

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CasePage } from "@/components/sections/CasePage";
 import { content } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { getWork, getWorkParams } from "@/lib/work";
 
 // Чернетки й неіснуючі адреси мають віддавати справжній статус 404: ensureStatic змушує дочекатися
@@ -17,16 +18,14 @@ export async function generateMetadata({ params }: PageProps<"/en/work/[slug]">)
   const { slug } = await params;
   const work = await getWork(slug, "en");
   if (!work) return {};
-  const image = work.og ?? work.cover;
-  return {
+  return pageMetadata({
+    locale: "en",
     title: `${work.title} — ${content.en.work.metaTitleSuffix}`,
+    ogTitle: work.title,
     description: work.summary,
-    openGraph: {
-      title: work.title,
-      description: work.summary,
-      images: [{ url: image.src, width: image.width, height: image.height }],
-    },
-  };
+    // Без картинки в полі OG лишається спільна.
+    image: work.og ? { url: work.og.src, width: work.og.width, height: work.og.height } : undefined,
+  });
 }
 
 export default async function Case({ params }: PageProps<"/en/work/[slug]">) {

@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { AboutPage } from "@/components/sections/AboutPage";
+import { aboutMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Maryna Knutareva — UX/UI designer",
-  description:
-    "Portfolio of a UX/UI designer: structure and design of websites for experts and niche brands.",
-};
+export const metadata: Metadata = aboutMetadata("en");
 
 export default function EnglishAbout() {
   return <AboutPage locale="en" />;

@@ -122,6 +122,11 @@
 - Розміри картинок для `next/image` читаються з файлів (`sharp`). Текст кейсу малює `CaseBody` (Markdoc); новий тип блоку з редактора (таблиця, код) потребує там свого оформлення.
 - Нові та змінені кейси з'являються на опублікованому сайті лише після деплою.
 
+## SEO і шеринг
+
+- Метадані сторінок збирає `src/lib/metadata.ts`: `metadataBase` (адреса живого сайту), спільна картинка `public/og-default.jpg`, `pageMetadata`. Нова сторінка має свій `title` через `pageMetadata` (Next замінює `openGraph` з layout цілком, тому `openGraph` вручну не писати).
+- Картинка кейсу для шерингу — поле OG в адмінці; якщо порожнє, спільна.
+
 ## Форма заявки
 
 - Серверна функція (Server Action) `submitContact` лежить у `src/app/contact/actions.ts`; тексти (UA й EN), типи й перевірка полів у `src/lib/contact-form.ts`, мова приходить у дію прихованим полем `locale`, форма в `src/components/sections/ContactForm.tsx`.

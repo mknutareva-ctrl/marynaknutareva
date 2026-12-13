@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { ContactPage } from "@/components/sections/ContactPage";
+import { contactMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Maryna Knutareva — UX/UI designer",
-  description:
-    "Portfolio of a UX/UI designer: structure and design of websites for experts and niche brands.",
-};
+export const metadata: Metadata = contactMetadata("en");
 
 export default function EnglishContact() {
   return <ContactPage locale="en" />;
