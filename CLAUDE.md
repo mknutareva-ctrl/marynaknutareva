@@ -9,6 +9,7 @@
 - Next.js (App Router), TypeScript, Tailwind CSS 4 (токени в `@theme`, без `tailwind.config`).
 - Шрифт: Manrope через `next/font`, файл `src/app/fonts.ts`, утиліта `font-sans`.
 - CMS: Keystatic (на сайті GitHub-режим, локально файли проєкту), адмінка `/keystatic` (див. «Кейси (Keystatic)»).
+- Анімації: GSAP (`gsap`, `@gsap/react`), див. «Анімації (GSAP)».
 - Команди: `npm run dev` (сайт), `npm run storybook` (порт 6006), `npm run build-storybook`, `npm run lint`.
 
 ## Робота з Git
@@ -107,6 +108,16 @@
 - Службові утиліти поза `@theme`: `z-10`, `z-20`, `opacity-50`, `bg-surface-header/80`, `outline-2 outline-offset-2`, `underline-offset-4`, `sr-only` (візуально прихований текст для скрінрідера, префікс «Помилка:» у `FormField`, поле-пастка від ботів у формі заявки), `resize-y` (розтягування багаторядкового поля).
 - Відступи поза набором нічим не блокуються (Tailwind 4 це не дозволяє): правило тримається на цьому файлі й аудиті, лінтера немає.
 - Двомовність: `/` (UA) і `/en` (EN) збирає один компонент `HomePage` (`src/components/sections/HomePage.tsx`) з тих самих секцій; кожна секція приймає `locale` (`uk` за замовчуванням). Тексти сторінки лежать у `src/lib/content.ts`, тексти форми в `src/lib/contact-form.ts`. EN для Послуг і «Про мене» дослівно з `docs/homepage.md`, решта EN-текстів складена як чернетка, яку Марина погодила; змінюючи текст, правити обидві мови. Тексти списку робіт і сторінки кейсу теж у `content.ts` (`work`).
+
+## Анімації (GSAP)
+
+- Для анімацій на сайті використовуємо GSAP; інших бібліотек анімацій не додавати. Перед роботою з анімаціями дивись скіли `gsap-*` (насамперед `gsap-react` і `gsap-scrolltrigger`).
+- Налаштування одне: `src/lib/gsap.ts` (реєстрація плагінів). `gsap`, `ScrollTrigger`, `useGSAP` імпортувати тільки з `@/lib/gsap`; новий плагін реєструвати там само.
+- Код анімацій живе в клієнтських компонентах-обгортках у `src/components/motion/` (`"use client"`; теку створити з першою анімацією). Секції й сторінки лишаються серверними та лише загортають у них свій вміст.
+- Анімацію запускати через `useGSAP` зі `scope` на власний елемент: тоді вона прибирається сама при переході на іншу сторінку.
+- `prefers-reduced-motion`: рух лише всередині `gsap.matchMedia()` з `(prefers-reduced-motion: no-preference)`, інакше вміст видно одразу.
+- Вміст не ховати через CSS чи класи: без JavaScript він має бути видимим. Початковий стан задає сам GSAP (`from` / `fromTo`).
+- Анімувати `transform` і `opacity`, не розміри й відступи. `markers` ScrollTrigger у коміт не потрапляють.
 
 ## Кейси (Keystatic)
 
