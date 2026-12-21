@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { Header } from "@/components/Header";
 import { content, type Locale } from "@/lib/content";
 import { Footer } from "./Footer";
@@ -30,7 +31,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
         languageHrefs={languageHrefs}
       />
       <main className="flex flex-col gap-section bg-canvas font-sans text-ink">{children}</main>
-      <Footer locale={locale} />
+      <ScrollReveal>
+        <Footer locale={locale} />
+      </ScrollReveal>
     </div>
   );
 }

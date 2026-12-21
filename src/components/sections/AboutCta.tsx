@@ -11,7 +11,7 @@ export function AboutCta({ locale = "uk" }: { locale?: Locale }) {
   return (
     <section id="about-cta" className="scroll-mt-section px-4 md:px-8 lg:px-page-x">
       <div className="mx-auto max-w-page">
-        <div className="relative overflow-hidden rounded-card border border-line bg-surface p-6 md:p-8">
+        <div data-reveal="item" className="relative overflow-hidden rounded-card border border-line bg-surface p-6 md:p-8">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="absolute -top-8 -right-8 size-glow-sm rounded-full bg-glow blur-glow" />
             <div className="absolute -top-8 right-8 size-glow-sm rounded-full bg-glow opacity-50 blur-glow" />
@@ -19,12 +19,14 @@ export function AboutCta({ locale = "uk" }: { locale?: Locale }) {
           </div>
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-col items-start gap-2">
-              <h2 className="text-heading">{text.title}</h2>
-              <p className="text-body text-ink-muted">{text.text}</p>
+              <h2 data-reveal="title" className="text-heading">{text.title}</h2>
+              <p data-reveal="item" className="text-body text-ink-muted">{text.text}</p>
             </div>
-            <Button href={text.href} size="lg" className="w-full md:w-auto md:self-start lg:shrink-0 lg:self-center">
-              {text.action}
-            </Button>
+            <div data-reveal="item" className="grid md:self-start lg:shrink-0 lg:self-center">
+              <Button href={text.href} size="lg" className="w-full md:w-auto">
+                {text.action}
+              </Button>
+            </div>
           </div>
         </div>
       </div>

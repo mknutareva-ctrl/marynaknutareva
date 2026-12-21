@@ -121,6 +121,7 @@
 }
 
 /* Перший екран до старту вхідної анімації (див. components/motion/intro-gate.ts). */
-html[data-intro-pending] [data-intro] {
+html[data-intro-pending] [data-intro],
+html[data-intro-pending] [data-reveal] {
   visibility: hidden;
 }

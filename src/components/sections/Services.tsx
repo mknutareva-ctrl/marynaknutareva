@@ -19,7 +19,7 @@ export function Services({ locale = "uk" }: { locale?: Locale }) {
     <Section id="services" title={text.title} subtitle={text.subtitle}>
       <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {text.items.map((service, index) => (
-          <li key={index}>
+          <li key={index} data-reveal="item">
             <ServiceCard image={images[index]} {...service} />
           </li>
         ))}

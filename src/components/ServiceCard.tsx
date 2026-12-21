@@ -21,7 +21,7 @@ export function ServiceCard({ image, imageAlt = "", title, description }: Servic
         <div className="absolute -top-8 -right-8 size-glow-sm rounded-full bg-glow blur-glow" />
         <div className="absolute -top-8 right-8 size-glow-sm rounded-full bg-glow opacity-50 blur-glow" />
       </div>
-      <div className="relative aspect-square w-1/2 shrink-0 md:w-1/3 overflow-hidden rounded-control bg-canvas shadow-card">
+      <div data-reveal="media" data-parallax className="relative aspect-square w-1/2 shrink-0 md:w-1/3 overflow-hidden rounded-control bg-canvas shadow-card">
         <Image
           src={image}
           alt={imageAlt}

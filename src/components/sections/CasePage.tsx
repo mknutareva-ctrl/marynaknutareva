@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
@@ -26,7 +27,7 @@ export async function CasePage({ slug, locale }: { slug: string; locale: Locale 
   ].filter((fact) => fact.value);
 
   return (
-    <>
+    <ScrollReveal key={slug}>
       <IntroAnimation key={slug}>
         <article className="px-4 pt-8 md:px-8 lg:px-page-x lg:pt-page-x">
           <div className="mx-auto flex max-w-page flex-col gap-8">
@@ -47,7 +48,7 @@ export async function CasePage({ slug, locale }: { slug: string; locale: Locale 
                 </div>
               )}
             </header>
-            <div data-intro="media">
+            <div data-intro="media" data-parallax className="overflow-hidden rounded-card">
               <Image
                 src={work.cover.src}
                 width={work.cover.width}
@@ -56,20 +57,22 @@ export async function CasePage({ slug, locale }: { slug: string; locale: Locale 
                 priority
                 unoptimized={isPreviewImage(work.cover.src)}
                 sizes="(min-width: 1440px) 1296px, 100vw"
-                className="h-auto w-full rounded-card"
+                className="h-auto w-full"
               />
             </div>
             {/* До 1024 картка стоїть перед текстом, від 1024 праворуч від нього. */}
             <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-              <dl className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6 lg:w-1/3 lg:shrink-0">
-                {facts.map((fact) => (
-                  <div key={fact.label} className="flex flex-col gap-2 border-b border-line pb-4 last:border-b-0 last:pb-0">
+              <dl data-reveal="item" className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6 lg:w-1/3 lg:shrink-0">
+                {facts.map((fact, index) => (
+                  <div key={fact.label} data-reveal="item" className="flex flex-col gap-2">
+                    {index > 0 && <span aria-hidden="true" data-reveal="line" className="mb-2 h-px bg-line" />}
                     <dt className="text-caption text-ink-muted uppercase">{fact.label}</dt>
                     <dd className="text-body">{fact.value}</dd>
                   </div>
                 ))}
                 {work.tags.length > 0 && (
-                  <div className="flex flex-col gap-2">
+                  <div data-reveal="item" className="flex flex-col gap-2">
+                    {facts.length > 0 && <span aria-hidden="true" data-reveal="line" className="mb-2 h-px bg-line" />}
                     <dt className="text-caption text-ink-muted uppercase">{text.tags}</dt>
                     <dd>
                       <ul className="flex flex-wrap gap-2">
@@ -95,6 +98,6 @@ export async function CasePage({ slug, locale }: { slug: string; locale: Locale 
           <WorkGrid works={others} locale={locale} />
         </Section>
       )}
-    </>
+    </ScrollReveal>
   );
 }

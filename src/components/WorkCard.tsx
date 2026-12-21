@@ -52,7 +52,7 @@ export function WorkCard({
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       }
     >
-      <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-glow">
+      <div data-parallax className="relative aspect-cover w-full overflow-hidden rounded-card bg-glow">
         <Image
           src={image.src}
           width={image.width}

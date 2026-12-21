@@ -30,13 +30,16 @@ export function Footer({ locale = "uk" }: { locale?: Locale }) {
       id="footer"
       className="scroll-mt-section bg-canvas px-4 pt-section font-sans text-ink md:px-8 lg:px-page-x"
     >
-      <div className="mx-auto max-w-page border-t border-line py-8">
-        <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between">
-          <Image src={logo} alt="Maryna Knutareva" className="h-8 w-auto" />
+      <div className="mx-auto max-w-page">
+        <div aria-hidden="true" data-reveal="line" className="h-px bg-line" />
+        <div className="flex flex-col items-center gap-8 py-8 md:flex-row md:items-center md:justify-between">
+          <div data-reveal="item">
+            <Image src={logo} alt="Maryna Knutareva" className="h-8 w-auto" />
+          </div>
           <nav aria-label={content[locale].footer.pagesLabel}>
             <ul className="flex items-center gap-6">
               {pages.map((page) => (
-                <li key={page.href}>
+                <li key={page.href} data-reveal="item">
                   <Button href={page.href} variant="link">
                     {page.label}
                   </Button>
@@ -47,7 +50,7 @@ export function Footer({ locale = "uk" }: { locale?: Locale }) {
           <nav aria-label={content[locale].footer.contactsLabel}>
             <ul className="flex items-center gap-2">
               {contacts.map((contact) => (
-                <li key={contact.label}>
+                <li key={contact.label} data-reveal="item">
                   <Button href={contact.href} variant="link" aria-label={contact.label} className="group p-2" newTab={contact.newTab}>
                     <Image src={contact.icon} alt="" className="size-6 group-hover:hidden" />
                     <Image src={contact.iconHover} alt="" className="hidden size-6 group-hover:block" />

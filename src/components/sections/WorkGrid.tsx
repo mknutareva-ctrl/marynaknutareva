@@ -7,19 +7,16 @@ export function WorkGrid({
   works,
   locale,
   headingLevel,
-  reveal = false,
 }: {
   works: Work[];
   locale: Locale;
   headingLevel?: "h2" | "h3";
-  /** Позначає картки для послідовної появи (`motion/CardsReveal`). */
-  reveal?: boolean;
 }) {
   const base = locale === "en" ? "/en/work" : "/work";
   return (
     <ul className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       {works.map((work) => (
-        <li key={work.slug} data-intro={reveal ? "card" : undefined} className="grid">
+        <li key={work.slug} data-reveal="item" className="grid">
           <WorkCard
             brand={work.title}
             status={work.status}

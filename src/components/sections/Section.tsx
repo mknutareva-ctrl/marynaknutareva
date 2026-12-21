@@ -19,8 +19,8 @@ export function Section({ id, title, subtitle, children }: SectionProps) {
     <section id={id} className="scroll-mt-section px-4 md:px-8 lg:px-page-x">
       <div className="mx-auto flex max-w-page flex-col gap-8">
         <div className="flex flex-col items-start gap-2">
-          {subtitle && <p className="text-caption text-accent uppercase">{subtitle}</p>}
-          <h2 className="text-heading">{title}</h2>
+          {subtitle && <p data-reveal="item" className="text-caption text-accent uppercase">{subtitle}</p>}
+          <h2 data-reveal="title" className="text-heading">{title}</h2>
         </div>
         {children}
       </div>

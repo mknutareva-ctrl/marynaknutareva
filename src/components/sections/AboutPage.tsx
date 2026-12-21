@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { Locale } from "@/lib/content";
 import { AboutBackground } from "./AboutBackground";
 import { AboutCta } from "./AboutCta";
@@ -13,12 +14,14 @@ import { GlowBackground } from "./GlowBackground";
  */
 export function AboutPage({ locale }: { locale: Locale }) {
   return (
-    <GlowBackground>
-      <AboutIntro locale={locale} />
-      <AboutBackground locale={locale} />
-      <AboutPrinciples locale={locale} />
-      <AboutFacts locale={locale} />
-      <AboutCta locale={locale} />
-    </GlowBackground>
+    <ScrollReveal>
+      <GlowBackground>
+        <AboutIntro locale={locale} />
+        <AboutBackground locale={locale} />
+        <AboutPrinciples locale={locale} />
+        <AboutFacts locale={locale} />
+        <AboutCta locale={locale} />
+      </GlowBackground>
+    </ScrollReveal>
   );
 }

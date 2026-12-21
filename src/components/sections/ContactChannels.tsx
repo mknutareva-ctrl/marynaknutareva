@@ -16,7 +16,7 @@ export function ContactChannels({ locale = "uk" }: { locale?: Locale }) {
 
   // Telegram і LinkedIn це посилання в новій вкладці; Email між ними копіює адресу (`CopyEmail`).
   const linkChannel = (channel: typeof telegram | typeof linkedin) => (
-    <li className="flex flex-col items-start gap-3">
+    <li data-reveal="item" className="flex flex-col items-start gap-3">
       <Button href={channel.href} variant={channel.variant} size="lg" newTab className="w-full md:w-auto">
         <ChannelLabel label={channel.label} />
       </Button>
@@ -27,12 +27,12 @@ export function ContactChannels({ locale = "uk" }: { locale?: Locale }) {
   return (
     <section id="contact-channels" className="scroll-mt-section px-4 md:px-8 lg:px-page-x">
       <div className="mx-auto max-w-page">
-        <div className="w-full rounded-card border border-line bg-surface p-6 md:w-2/3 md:p-8 lg:w-full">
+        <div data-reveal="item" className="w-full rounded-card border border-line bg-surface p-6 md:w-2/3 md:p-8 lg:w-full">
           <div className="flex flex-col gap-8">
-            <h2 className="text-heading">{text.title}</h2>
+            <h2 data-reveal="title" className="text-heading">{text.title}</h2>
             <ul className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-6">
               {linkChannel(telegram)}
-              <li className="flex flex-col items-start">
+              <li data-reveal="item" className="flex flex-col items-start">
                 <CopyEmail note={text.copyEmail} copied={text.copied} failed={text.copyFailed} />
               </li>
               {linkChannel(linkedin)}

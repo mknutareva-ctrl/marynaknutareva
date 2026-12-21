@@ -37,7 +37,7 @@ export function Hero({ locale = "uk" }: { locale?: Locale }) {
               </Button>
             </div>
           </div>
-          <div data-intro="media" className="relative aspect-portrait w-full overflow-hidden rounded-card bg-surface shadow-card lg:w-5/12 lg:shrink-0 lg:self-start">
+          <div data-intro="media" data-parallax className="relative aspect-portrait w-full overflow-hidden rounded-card bg-surface shadow-card lg:w-5/12 lg:shrink-0 lg:self-start">
             <Image
               src={portrait}
               alt={text.portraitAlt}

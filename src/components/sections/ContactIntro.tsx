@@ -19,7 +19,7 @@ export function ContactIntro({ locale = "uk" }: { locale?: Locale }) {
             <h1 data-intro="title" className="text-heading lg:text-display-sm xl:text-display">{text.title}</h1>
             <p data-intro="item" className="text-lead">{text.text}</p>
           </div>
-          <div data-intro="media" className="relative aspect-square w-full overflow-hidden rounded-card bg-surface shadow-card md:w-1/2 md:self-center lg:w-1/3 lg:shrink-0 lg:self-start">
+          <div data-intro="media" data-parallax className="relative aspect-square w-full overflow-hidden rounded-card bg-surface shadow-card md:w-1/2 md:self-center lg:w-1/3 lg:shrink-0 lg:self-start">
             <Image
               src={drawing}
               alt={text.imageAlt}

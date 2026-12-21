@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { Locale } from "@/lib/content";
 import { ContactChannels } from "./ContactChannels";
 import { ContactFormSection } from "./ContactFormSection";
@@ -13,12 +14,14 @@ import { GlowBackground } from "./GlowBackground";
  */
 export function ContactPage({ locale }: { locale: Locale }) {
   return (
-    <GlowBackground>
-      <ContactIntro locale={locale} />
-      <ContactChannels locale={locale} />
-      <ContactGuide locale={locale} />
-      <ContactFormSection locale={locale} />
-      <ContactNext locale={locale} />
-    </GlowBackground>
+    <ScrollReveal>
+      <GlowBackground>
+        <ContactIntro locale={locale} />
+        <ContactChannels locale={locale} />
+        <ContactGuide locale={locale} />
+        <ContactFormSection locale={locale} />
+        <ContactNext locale={locale} />
+      </GlowBackground>
+    </ScrollReveal>
   );
 }

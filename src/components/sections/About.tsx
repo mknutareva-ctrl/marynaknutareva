@@ -13,14 +13,16 @@ export function About({ locale = "uk" }: { locale?: Locale }) {
       <div className="mx-auto max-w-page">
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
           <div className="flex flex-col items-start gap-2 lg:w-1/3 lg:shrink-0">
-            <p className="text-caption text-accent uppercase">{text.subtitle}</p>
-            <h2 className="text-heading">{text.title}</h2>
+            <p data-reveal="item" className="text-caption text-accent uppercase">{text.subtitle}</p>
+            <h2 data-reveal="title" className="text-heading">{text.title}</h2>
           </div>
           <div className="flex flex-col items-start gap-6 lg:flex-1">
-            <p className="text-body">{text.text}</p>
-            <Button href={locale === "en" ? "/en/about" : "/about"} variant="link">
-              {text.link}
-            </Button>
+            <p data-reveal="item" className="text-body">{text.text}</p>
+            <div data-reveal="item">
+              <Button href={locale === "en" ? "/en/about" : "/about"} variant="link">
+                {text.link}
+              </Button>
+            </div>
           </div>
         </div>
       </div>

@@ -18,7 +18,15 @@ export function IntroAnimation({ children }: { children: ReactNode }) {
       const root = document.documentElement;
       // Скрипт завантажувався задовго, і вміст уже показано: ховати його знову не треба.
       if (root.hasAttribute(INTRO_SKIP)) {
-        root.removeAttribute(INTRO_SKIP);
+        // Прибираємо трохи згодом: ScrollReveal має ще встигнути прочитати атрибут.
+        setTimeout(() => root.removeAttribute(INTRO_SKIP));
+        return;
+      }
+
+      const element = scope.current;
+      // Після повернення на сторінку вихід не повторюється.
+      if (element?.dataset.revealed !== undefined) {
+        root.removeAttribute(INTRO_PENDING);
         return;
       }
 
@@ -37,6 +45,7 @@ export function IntroAnimation({ children }: { children: ReactNode }) {
           defaults: { duration: 0.5, ease: "power2.out" },
           onComplete: () => {
             // Після виходу повертаємо звичайний текст і прибираємо вбудовані стилі.
+            if (element) element.dataset.revealed = "";
             split?.revert();
             gsap.set([...eyebrows, ...titles, ...items, ...pictures], {
               clearProps: "opacity,visibility,transform,clipPath",
@@ -64,7 +73,8 @@ export function IntroAnimation({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div ref={scope} className="contents">
+    // Без `display: contents`: Next після переходу прокручує нагору лише за елементом із рамкою.
+    <div ref={scope}>
       {children}
     </div>
   );
