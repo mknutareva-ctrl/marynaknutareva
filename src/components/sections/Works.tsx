@@ -1,4 +1,5 @@
 import { Button } from "@/components/Button";
+import { CardsReveal } from "@/components/motion/CardsReveal";
 import { content, type Locale } from "@/lib/content";
 import { getWorks } from "@/lib/work";
 import { Section } from "./Section";
@@ -15,7 +16,9 @@ export async function Works({ locale = "uk" }: { locale?: Locale }) {
     <Section id="works" title={content[locale].works.title}>
       {works.length > 0 ? (
         <>
-          <WorkGrid works={works} locale={locale} />
+          <CardsReveal>
+            <WorkGrid works={works} locale={locale} reveal />
+          </CardsReveal>
           <div>
             <Button href={locale === "en" ? "/en/work" : "/work"} variant="link">
               {text.all}

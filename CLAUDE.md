@@ -119,7 +119,7 @@
 - Вміст не ховати через CSS чи класи: без JavaScript він має бути видимим. Початковий стан задає сам GSAP (`from` / `fromTo`). Єдиний виняток — перший екран (нижче).
 - Анімувати `transform` і `opacity`, не розміри й відступи (фото першого екрана розкривається через `clip-path`). `markers` ScrollTrigger у коміт не потрапляють.
 - Вихід першого екрана: `motion/IntroAnimation.tsx` (~1,4 с, не довше 1,5 с). Секція загортає в нього вміст і позначає елементи `data-intro`: `eyebrow`, `title` (по словах, `SplitText`), `item`, `media`. Нова сторінка теж має так робити.
-- Картки робіт по черзі: `motion/CardsReveal.tsx` (`ScrollTrigger.batch`), картки позначає `WorkGrid reveal`, стоїть усередині `IntroAnimation`. Зараз лише на `/work` і `/en/work`.
+- Картки робіт по черзі: `motion/CardsReveal.tsx` (`ScrollTrigger.batch`), картки позначає `WorkGrid reveal`, на першому екрані стоїть усередині `IntroAnimation`. Є на `/work`, `/en/work` і в блоці `Works` на головній.
 - Щоб екран не блимав, `motion/intro-gate.ts` (скрипт у `<head>`) до старту ставить `data-intro-pending` на `<html>`, а `globals.css` ховає `[data-intro]`. Без JavaScript і з вимкненим рухом атрибута немає; якщо анімація не стартувала за 3 с, вміст показується без неї.
 
 ## Кейси (Keystatic)
