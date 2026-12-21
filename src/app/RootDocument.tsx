@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { introGateScript } from "@/components/motion/intro-gate";
 import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { SiteShell } from "@/components/sections/SiteShell";
 import { manrope } from "./fonts";
@@ -10,7 +11,11 @@ import "./globals.css";
  */
 export function RootDocument({ lang, children }: { lang: "uk" | "en"; children: ReactNode }) {
   return (
-    <html lang={lang} className={manrope.variable}>
+    // Атрибути на <html> ставить скрипт до гідратації, тому попередження про різницю тут зайве.
+    <html lang={lang} className={manrope.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introGateScript }} />
+      </head>
       <body>
         <SiteShell>{children}</SiteShell>
         <PreviewBanner locale={lang} />

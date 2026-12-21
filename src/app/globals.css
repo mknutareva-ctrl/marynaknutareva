@@ -119,3 +119,8 @@
   /* Відступи окремо не оголошуємо: беремо кроки Tailwind 2, 3, 4, 6, 8
      (8, 12, 16, 24, 32 px), наприклад p-4. */
 }
+
+/* Перший екран до старту вхідної анімації (див. components/motion/intro-gate.ts). */
+html[data-intro-pending] [data-intro] {
+  visibility: hidden;
+}

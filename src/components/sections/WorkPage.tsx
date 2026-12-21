@@ -1,3 +1,4 @@
+import { IntroAnimation } from "@/components/motion/IntroAnimation";
 import { content, type Locale } from "@/lib/content";
 import { getWorks } from "@/lib/work";
 import { WorkGrid } from "./WorkGrid";
@@ -6,15 +7,19 @@ import { WorkGrid } from "./WorkGrid";
 export async function WorkPage({ locale }: { locale: Locale }) {
   const works = await getWorks(locale);
   return (
-    <section className="px-4 pt-8 md:px-8 lg:px-page-x lg:pt-page-x">
-      <div className="mx-auto flex max-w-page flex-col gap-8">
-        <h1 className="text-heading lg:text-display-sm xl:text-display">{content[locale].works.title}</h1>
-        {works.length > 0 ? (
-          <WorkGrid works={works} locale={locale} headingLevel="h2" />
-        ) : (
-          <p className="text-body text-ink-muted">{content[locale].work.empty}</p>
-        )}
-      </div>
-    </section>
+    <IntroAnimation>
+      <section className="px-4 pt-8 md:px-8 lg:px-page-x lg:pt-page-x">
+        <div className="mx-auto flex max-w-page flex-col gap-8">
+          <h1 data-intro="title" className="text-heading lg:text-display-sm xl:text-display">{content[locale].works.title}</h1>
+          <div data-intro="item">
+            {works.length > 0 ? (
+              <WorkGrid works={works} locale={locale} headingLevel="h2" />
+            ) : (
+              <p className="text-body text-ink-muted">{content[locale].work.empty}</p>
+            )}
+          </div>
+        </div>
+      </section>
+    </IntroAnimation>
   );
 }
