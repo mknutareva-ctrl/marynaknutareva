@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
     "/work/\\[slug\\]": ["./content/work/**/*", "./public/images/work/**/*", "./public/images/work-uk/**/*", "./public/images/work-en/**/*"],
     "/en/work/\\[slug\\]": ["./content/work/**/*", "./public/images/work/**/*", "./public/images/work-uk/**/*", "./public/images/work-en/**/*"],
   },
+  // Стандартний набір ширин `next/image` не має значення між 640 і 750. На телефоні портрет на
+  // всю ширину просить близько 665 px, і йому віддавали 750 (на 12 КіБ більше). Додана ширина 680
+  // це виправляє; решта значень стандартні.
+  images: {
+    deviceSizes: [640, 680, 750, 828, 1080, 1200, 1920, 2048, 3840],
+  },
   // `app/global-not-found.tsx`: 404 при окремих кореневих layout для UA й EN.
   experimental: {
     globalNotFound: true,
