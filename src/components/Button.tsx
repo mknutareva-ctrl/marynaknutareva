@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useId, type ComponentProps, type MouseEvent } from "react";
 
 const base =
-  "inline-flex items-center justify-center rounded-control font-sans transition-colors " +
+  "inline-flex items-center justify-center rounded-control font-sans transition duration-200 ease-out motion-reduce:transition-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink " +
+  "not-aria-disabled:active:translate-y-px not-aria-disabled:active:shadow-none " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
 
 const variants = {
-  primary: "border border-accent bg-accent text-surface shadow-control not-aria-disabled:hover:bg-ink",
-  secondary: "border border-line bg-surface text-ink shadow-control not-aria-disabled:hover:bg-line",
+  primary: "border border-accent bg-accent text-surface shadow-control not-aria-disabled:hover:bg-ink not-aria-disabled:active:bg-ink",
+  secondary: "border border-line bg-surface text-ink shadow-control not-aria-disabled:hover:bg-line not-aria-disabled:active:bg-line",
   // Текстове посилання без заливки, межі й тіні: підкреслюється при hover.
   link: "text-accent underline-offset-4 not-aria-disabled:hover:underline",
 } as const;

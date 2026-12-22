@@ -29,9 +29,9 @@ export type FormFieldProps = FormFieldInputProps | FormFieldTextareaProps;
 
 const input =
   "w-full rounded-control border bg-surface px-4 py-3 font-sans text-body text-ink " +
-  "placeholder:text-ink-muted transition-colors " +
+  "placeholder:text-ink-muted transition-colors duration-200 ease-out motion-reduce:transition-none " +
   "border-border-field aria-invalid:border-danger " +
-  "enabled:not-aria-invalid:hover:border-ink " +
+  "enabled:not-aria-invalid:hover:border-ink enabled:not-aria-invalid:focus:border-ink " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
