@@ -5,6 +5,7 @@ import { AboutCta } from "./AboutCta";
 import { AboutFacts } from "./AboutFacts";
 import { AboutIntro } from "./AboutIntro";
 import { AboutPrinciples } from "./AboutPrinciples";
+import { AboutTools } from "./AboutTools";
 import { GlowBackground } from "./GlowBackground";
 
 /**
@@ -18,6 +19,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <GlowBackground>
         <AboutIntro locale={locale} />
         <AboutBackground locale={locale} />
+        <AboutTools locale={locale} />
         <AboutPrinciples locale={locale} />
         <AboutFacts locale={locale} />
         <AboutCta locale={locale} />

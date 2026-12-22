@@ -10,6 +10,7 @@ type CardsBlock = { subtitle: string; title: string; intro: string; items: Card[
 type AboutPageContent = {
   intro: { role: string; title: string; text: string };
   background: CardsBlock;
+  tools: { subtitle: string; title: string };
   principles: CardsBlock;
   facts: { subtitle: string; title: string; items: string[]; imageAlt: string };
   cta: { title: string; text: string; action: string; href: string };
@@ -168,6 +169,7 @@ export const content: Record<Locale, Content> = {
           },
         ],
       },
+      tools: { subtitle: "Робочий набір", title: "Мої інструменти" },
       principles: {
         subtitle: "Філософія роботи",
         title: "Принципи, якими я керуюся",
@@ -338,6 +340,7 @@ export const content: Record<Locale, Content> = {
           },
         ],
       },
+      tools: { subtitle: "Toolkit", title: "My tools" },
       principles: {
         subtitle: "Work philosophy",
         title: "Principles I work by",
