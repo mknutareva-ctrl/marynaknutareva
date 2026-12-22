@@ -125,3 +125,17 @@ html[data-intro-pending] [data-intro],
 html[data-intro-pending] [data-reveal] {
   visibility: hidden;
 }
+
+/* Перехід між сторінками: легке перетікання (crossfade) вмісту, шапка й футер стоять на місці.
+   Працює через View Transitions API (React <ViewTransition> у SiteShell); без підтримки браузера сторінки просто міняються. */
+::view-transition-old(.page-fade),
+::view-transition-new(.page-fade) {
+  animation-duration: 250ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.page-fade),
+  ::view-transition-old(.page-fade),
+  ::view-transition-new(.page-fade) {
+    animation: none;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { Header } from "@/components/Header";
 import { content, type Locale } from "@/lib/content";
@@ -30,7 +30,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
         language={locale === "en" ? "EN" : "UA"}
         languageHrefs={languageHrefs}
       />
-      <main className="flex flex-col gap-section bg-canvas font-sans text-ink">{children}</main>
+      <main className="flex flex-col gap-section bg-canvas font-sans text-ink">
+        <ViewTransition default="page-fade">{children}</ViewTransition>
+      </main>
       <ScrollReveal>
         <Footer locale={locale} />
       </ScrollReveal>
