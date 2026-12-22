@@ -25,7 +25,7 @@
 
 ## Футер (`footer`)
 
-**Зміст** («Роботи» у футері немає): логотип-ім'я (`logo.svg`), посилання на сторінки «Про мене» (`/about`) і «Контакти» (`/contact`), в EN `/en/about` і `/en/contact` (`Button` `link`, поле не нижче 24 px), та контакти-іконки Telegram, email, LinkedIn (`Button` `link` з іконкою з `src/assets`, назва в `aria-label`; hover — колір іконки змінюється з `accent` на `ink` (друга версія файлу `icon-*-ink.svg`)). Над вмістом тонка лінія. Посилання: Telegram `t.me/m_knutareva`, LinkedIn `linkedin.com/in/maryna-knutareva`, email `mailto:`. Копірайта, заголовка й перемикача мови у футері немає.
+**Зміст**: логотип-ім'я (`logo.svg`), посилання на сторінки «Роботи» (`/work`), «Про мене» (`/about`) і «Контакти» (`/contact`), в EN `/en/work`, `/en/about` і `/en/contact` (`Button` `link`, поле не нижче 24 px), та контакти-іконки Telegram, email, LinkedIn (`Button` `link` з іконкою з `src/assets`, назва в `aria-label`; hover — колір іконки змінюється з `accent` на `ink` (друга версія файлу `icon-*-ink.svg`)). Над вмістом тонка лінія. Посилання: Telegram `t.me/m_knutareva`, LinkedIn `linkedin.com/in/maryna-knutareva`, email `mailto:`. Копірайта, заголовка й перемикача мови у футері немає.
 
 **Поведінка:**
 

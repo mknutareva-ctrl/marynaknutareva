@@ -17,14 +17,14 @@ const contacts = [
 ];
 
 /**
- * Футер (`#footer`): логотип, посилання на сторінки («Про мене», «Контакти») і три контакти-іконки. Без заголовка й перемикача мови.
+ * Футер (`#footer`): логотип, посилання на сторінки («Роботи», «Про мене», «Контакти») і три контакти-іконки. Без заголовка й перемикача мови.
  * Контакти — `Button` з варіантом `link` і іконкою (Telegram і LinkedIn з `newTab`); назва лишається в `aria-label`.
  * Іконка на hover міняє колір з accent на ink.
  * Посилання на сторінки — ті самі пункти меню без якорів, `Button` з варіантом `link`.
  * На 375 усе по центру один під одним, від 768 в один рядок.
  */
 export function Footer({ locale = "uk" }: { locale?: Locale }) {
-  const pages = content[locale].navItems.filter((item) => !item.href.includes("#") && !item.href.endsWith("/work"));
+  const pages = content[locale].navItems.filter((item) => !item.href.includes("#"));
   return (
     <footer
       id="footer"
