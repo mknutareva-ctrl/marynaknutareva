@@ -33,7 +33,9 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", (context) => {
+      // Без звичайного руху (calm): лише плавне проявлення, без зсувів, масштабування й паралаксу.
+      media.add({ full: "(prefers-reduced-motion: no-preference)", calm: "(prefers-reduced-motion: reduce)" }, (context) => {
+        const calm = Boolean(context.conditions?.calm);
         const startedAt = performance.now();
         // Скрипти завантажувалися задовго: те, що вже на екрані, повторно не ховаємо.
         const late = document.documentElement.hasAttribute(INTRO_SKIP);
@@ -44,7 +46,8 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
         // opacity, а не autoAlpha: ще не показане лишається доступним з клавіатури.
         targets.forEach((element) => {
           const kind = element.dataset.reveal;
-          if (kind === "line") gsap.set(element, { scaleX: 0, transformOrigin: "left center" });
+          if (calm) gsap.set(element, { opacity: 0 });
+          else if (kind === "line") gsap.set(element, { scaleX: 0, transformOrigin: "left center" });
           else if (kind === "media") gsap.set(element, { clipPath: CLOSED });
           else gsap.set(element, { opacity: 0, y: kind === "title" ? 0 : 40 });
         });
@@ -56,7 +59,9 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
           };
           const common = { delay, ease: "power3.out", onComplete: done };
 
-          if (node.dataset.reveal === "line") {
+          if (calm) {
+            gsap.to(node, { ...common, opacity: 1, duration: ITEM, ease: "power1.out", clearProps: "opacity" });
+          } else if (node.dataset.reveal === "line") {
             gsap.to(node, { ...common, scaleX: 1, duration: DRAW, ease: "power2.inOut", clearProps: "transform" });
           } else if (node.dataset.reveal === "media") {
             gsap.to(node, { ...common, clipPath: OPEN, duration: DRAW, ease: "power2.inOut", clearProps: "clipPath" });
@@ -106,6 +111,7 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
                 },
               });
 
+              if (calm) return;
               gsap.utils.toArray<HTMLElement>("[data-parallax]", scope.current).forEach((box) => {
                 gsap.fromTo(
                   box.querySelectorAll("img"),

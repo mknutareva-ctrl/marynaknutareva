@@ -6,7 +6,7 @@ import { useId, type ComponentProps, type MouseEvent } from "react";
 const base =
   "inline-flex items-center justify-center rounded-control font-sans transition duration-200 ease-out motion-reduce:transition-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink " +
-  "not-aria-disabled:active:translate-y-px not-aria-disabled:active:shadow-none " +
+  "not-aria-disabled:active:translate-y-px motion-reduce:active:translate-y-0 not-aria-disabled:active:shadow-none " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
 
 const variants = {

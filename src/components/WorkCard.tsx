@@ -59,7 +59,7 @@ export function WorkCard({
           height={image.height}
           alt={imageAlt}
           sizes="(min-width: 1024px) 33vw, 100vw"
-          className="absolute inset-0 size-full object-cover transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-105 group-active:scale-100"
+          className="absolute inset-0 size-full object-cover transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-105 group-active:scale-100 motion-reduce:group-hover:scale-100"
         />
       </div>
       <div className="flex flex-col gap-3">

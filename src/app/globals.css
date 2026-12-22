@@ -132,10 +132,4 @@ html[data-intro-pending] [data-reveal] {
 ::view-transition-new(.page-fade) {
   animation-duration: 250ms;
 }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(.page-fade),
-  ::view-transition-old(.page-fade),
-  ::view-transition-new(.page-fade) {
-    animation: none;
-  }
-}
+/* Перехід між сторінками лишається і з вимкненим рухом: це лише проявлення без зсувів. */

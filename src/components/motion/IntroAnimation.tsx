@@ -31,7 +31,9 @@ export function IntroAnimation({ children }: { children: ReactNode }) {
       }
 
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
+      // Без звичайного руху (calm): лише плавне проявлення, без зсувів і розкриття фото.
+      media.add({ full: "(prefers-reduced-motion: no-preference)", calm: "(prefers-reduced-motion: reduce)" }, (context) => {
+        const calm = Boolean(context.conditions?.calm);
         const select = (kind: string) => gsap.utils.toArray<HTMLElement>(`[data-intro="${kind}"]`, scope.current);
         const eyebrows = select("eyebrow");
         const titles = select("title");
@@ -39,7 +41,7 @@ export function IntroAnimation({ children }: { children: ReactNode }) {
         const pictures = select("media");
 
         const split = titles.length ? SplitText.create(titles, { type: "words" }) : null;
-        const rise = { autoAlpha: 0, y: 24 };
+        const rise = calm ? { autoAlpha: 0 } : { autoAlpha: 0, y: 24 };
 
         const timeline = gsap.timeline({
           defaults: { duration: 0.5, ease: "power2.out" },
@@ -55,7 +57,9 @@ export function IntroAnimation({ children }: { children: ReactNode }) {
         if (eyebrows.length) timeline.from(eyebrows, rise, 0);
         if (split) timeline.from(split.words, { ...rise, stagger: { amount: 0.35 } }, 0.1);
         if (items.length) timeline.from(items, { ...rise, stagger: { amount: 0.35 } }, 0.5);
-        if (pictures.length) {
+        if (pictures.length && calm) {
+          timeline.from(pictures, { autoAlpha: 0, duration: 0.8 }, 0.6);
+        } else if (pictures.length) {
           // Від’ємні відступи лишають місце для тіні картки.
           timeline.fromTo(
             pictures,
