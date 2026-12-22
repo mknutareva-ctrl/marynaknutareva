@@ -9,9 +9,11 @@ const ITEM = 0.6;
 const DRAW = 0.8;
 const WORD = 0.5;
 const WORDS_STAGGER = 0.25;
-// Пауза між сусідніми елементами однієї групи та найбільша затримка, щоб довга група не тяглася.
+// Пауза до наступного елемента групи (картки йдуть повільніше, щоб кожну було видно) і найбільша
+// затримка, щоб довга група не тяглася.
 const STEP = 0.12;
-const MAX_WAIT = 0.9;
+const CARD_STEP = 0.25;
+const MAX_WAIT = 1.1;
 // Елементи першого екрана чекають на заголовок сторінки (див. IntroAnimation).
 const INTRO_DELAY = 0.4;
 
@@ -20,7 +22,7 @@ const CLOSED = "inset(-5% -5% 105% -5%)";
 
 /**
  * Поява при скролі. Елементи всередині позначаються `data-reveal`: `title` (по словах),
- * `item` (знизу вгору), `line` (малюється зліва направо), `media` (розкривається згори вниз).
+ * `item` (знизу вгору), `card` (як `item`, але з довшою паузою між сусідніми картками), `line` (малюється зліва направо), `media` (розкривається згори вниз).
  * Елементи, що з'явилися на екрані разом, виходять по черзі в порядку коду. Кожен з'являється
  * один раз: показаний отримує `data-revealed` і після повернення на сторінку вже не ховається.
  * Картинка в рамці з `data-parallax` (рамка з `overflow-hidden`) трохи рухається за скролом.
@@ -96,7 +98,11 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
                 interval: 0.1,
                 onEnter: (batch) => {
                   const wait = Math.max(0, INTRO_DELAY - (performance.now() - startedAt) / 1000);
-                  batch.forEach((element, index) => show(element, wait + Math.min(index * STEP, MAX_WAIT)));
+                  let offset = 0;
+                  batch.forEach((element) => {
+                    show(element, wait + Math.min(offset, MAX_WAIT));
+                    offset += (element as HTMLElement).dataset.reveal === "card" ? CARD_STEP : STEP;
+                  });
                 },
               });
 

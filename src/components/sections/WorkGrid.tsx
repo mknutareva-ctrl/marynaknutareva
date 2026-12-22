@@ -16,7 +16,7 @@ export function WorkGrid({
   return (
     <ul className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       {works.map((work) => (
-        <li key={work.slug} data-reveal="item" className="grid">
+        <li key={work.slug} data-reveal="card" className="grid">
           <WorkCard
             brand={work.title}
             status={work.status}
