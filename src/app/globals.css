@@ -26,6 +26,11 @@
   /* ── Типографіка: розмір + висота рядка + трекінг + жирність ─────────── */
   --text-*: initial;
 
+  --text-giant: clamp(8rem, 30vw, 16rem); /* 128–256px: цифри «404» */
+  --text-giant--line-height: 1;
+  --text-giant--letter-spacing: -0.02em;
+  --text-giant--font-weight: 700;
+
   --text-display: 4rem; /* 64px: H1 */
   --text-display--line-height: 1.3;
   --text-display--letter-spacing: -0.02em;
@@ -115,6 +120,7 @@
   --spacing-page-x: 72px; /* бічний відступ сторінки й шапки на широкому екрані (px-page-x), а також вертикальний відступ hero (py-page-x) */
   --spacing-glow: min(26.67vw, 384px); /* коло світіння: 384px від 1440, нижче пропорційно ширині екрана; size-glow */
   --spacing-glow-sm: min(13.33vw, 192px); /* менше коло для карток: 192px від 1440, нижче пропорційно; size-glow-sm */
+  --spacing-digit: clamp(7rem, 26vw, 13rem); /* 112–208px: круг замість нуля в «404»; size-digit */
 
   /* Відступи окремо не оголошуємо: беремо кроки Tailwind 2, 3, 4, 6, 8
      (8, 12, 16, 24, 32 px), наприклад p-4. */

@@ -1,5 +1,5 @@
 import { NotFoundMessage } from "@/components/sections/NotFoundMessage";
 
 export default function EnglishNotFound() {
-  return <NotFoundMessage />;
+  return <NotFoundMessage locale="en" />;
 }

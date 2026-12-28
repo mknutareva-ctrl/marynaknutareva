@@ -68,6 +68,8 @@ export type Content = {
     more: { before: string; prefix: string; link: string; suffix: string; href: string };
   };
   footer: { contactsLabel: string; pagesLabel: string };
+  /** Сторінка 404. */
+  notFound: { title: string; home: string; works: string; imageAlt: string };
   aboutPage: AboutPageContent;
   contactPage: ContactPageContent;
 };
@@ -148,6 +150,7 @@ export const content: Record<Locale, Content> = {
       more: { before: "Інші способи зв'язку - на сторінці ", prefix: "„", link: "Контакти", suffix: "“", href: "/contact" },
     },
     footer: { contactsLabel: "Контакти", pagesLabel: "Сторінки" },
+    notFound: { title: "Такої сторінки немає", home: "На головну", works: "Усі роботи", imageAlt: "Акварельний малюнок цвергшнауцера Луни" },
     aboutPage: {
       intro: {
         role: "UX/UI-дизайнерка",
@@ -321,6 +324,7 @@ export const content: Record<Locale, Content> = {
       more: { before: "Other ways to reach me are on the ", prefix: "", link: "Contact", suffix: " page", href: "/en/contact" },
     },
     footer: { contactsLabel: "Contacts", pagesLabel: "Pages" },
+    notFound: { title: "This page doesn’t exist", home: "Home page", works: "All work", imageAlt: "Watercolour drawing of Luna, a miniature schnauzer" },
     aboutPage: {
       intro: {
         role: "UX/UI designer",
