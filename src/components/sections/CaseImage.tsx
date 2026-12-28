@@ -50,6 +50,8 @@ export function CaseImage({ src, alt, width, height, labels }: CaseImageProps) {
       <button
         type="button"
         aria-haspopup="dialog"
+        // Абзац із картинкою не звужується до ширини тексту (`has-data-zoom` у CaseBody).
+        data-zoom=""
         onClick={() => setOpen(true)}
         className="mx-auto my-4 block w-fit max-w-full cursor-zoom-in rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
