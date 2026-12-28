@@ -53,8 +53,9 @@ export function CaseImage({ src, alt, width, height, labels }: CaseImageProps) {
         onClick={() => setOpen(true)}
         className="mx-auto my-4 block w-fit max-w-full cursor-zoom-in rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
-        {/* Справжні розміри файлу: картинка не ширша за колонку й не розтягується понад свій розмір. */}
-        <span data-reveal="media" data-parallax className="block overflow-hidden rounded-card">
+        {/* Справжні розміри файлу: картинка не ширша за колонку й не розтягується понад свій розмір.
+            Без `data-parallax`: він збільшує картинку в рамці й обрізає краї схем і макетів. */}
+        <span data-reveal="media" className="block overflow-hidden rounded-card">
           <Image
             src={src}
             alt={alt}
