@@ -53,6 +53,8 @@ export type Content = {
     duration: string;
     tags: string;
     liveLink: string;
+    zoomImage: string;
+    closeImage: string;
     metaTitleSuffix: string;
     statuses: Record<"design-in-progress" | "design-ready" | "in-development" | "launched", string>;
   };
@@ -99,6 +101,8 @@ export const content: Record<Locale, Content> = {
       duration: "Тривалість",
       tags: "Теги",
       liveLink: "Переглянути проєкт",
+      zoomImage: "Відкрити в повному розмірі",
+      closeImage: "Закрити",
       metaTitleSuffix: "Maryna Knutareva",
       statuses: {
         "design-in-progress": "Дизайн у процесі",
@@ -270,6 +274,8 @@ export const content: Record<Locale, Content> = {
       duration: "Duration",
       tags: "Tags",
       liveLink: "View the project",
+      zoomImage: "Open full size",
+      closeImage: "Close",
       metaTitleSuffix: "Maryna Knutareva",
       statuses: {
         "design-in-progress": "Design in progress",

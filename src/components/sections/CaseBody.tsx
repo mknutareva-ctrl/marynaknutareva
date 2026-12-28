@@ -1,7 +1,7 @@
 import Markdoc, { type RenderableTreeNode } from "@markdoc/markdoc";
-import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
+import { CaseImage, type CaseImageLabels } from "./CaseImage";
 
 type Children = { children?: React.ReactNode };
 
@@ -24,28 +24,19 @@ const components = {
       {children}
     </Link>
   ),
-  // Справжні розміри файлу: картинка не ширша за колонку й не розтягується понад свій розмір.
-  CaseImage: ({ src, alt, width, height }: { src: string; alt: string; width: number; height: number }) => (
-    <span data-reveal="media" data-parallax className="mx-auto my-4 block w-fit max-w-full overflow-hidden rounded-card">
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        // Картинки превʼю віддає `/preview/image` лише з cookie, а оптимізатор Next її не передає.
-        unoptimized={src.startsWith("/preview/")}
-        sizes="(min-width: 1024px) 864px, 100vw"
-        className="block h-auto max-w-full"
-      />
-    </span>
-  ),
 };
 
 /** Текст кейсу з адмінки: абзаци й картинки в тому самому порядку, що й у редакторі. */
-export function CaseBody({ body }: { body: RenderableTreeNode }) {
+export function CaseBody({ body, imageLabels }: { body: RenderableTreeNode; imageLabels: CaseImageLabels }) {
+  const withImage = {
+    ...components,
+    CaseImage: (props: Omit<React.ComponentProps<typeof CaseImage>, "labels">) => (
+      <CaseImage {...props} labels={imageLabels} />
+    ),
+  };
   return (
     <div className="flex flex-col gap-4 wrap-break-word">
-      {Markdoc.renderers.react(body, React, { components })}
+      {Markdoc.renderers.react(body, React, { components: withImage })}
     </div>
   );
 }

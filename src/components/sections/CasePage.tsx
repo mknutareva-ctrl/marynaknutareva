@@ -90,7 +90,7 @@ export async function CasePage({ slug, locale }: { slug: string; locale: Locale 
                 )}
               </div>
               <div className="min-w-0 lg:order-first lg:flex-1">
-                <CaseBody body={work.body} />
+                <CaseBody body={work.body} imageLabels={{ zoom: text.zoomImage, close: text.closeImage }} />
               </div>
             </div>
           </div>
