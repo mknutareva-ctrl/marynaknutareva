@@ -102,7 +102,7 @@
   --ease-*: initial;
   --animate-*: initial;
   --perspective-*: initial;
-  --container-*: initial; /* max-w-3xl тощо; нижче лишаються лише --container-page і --container-reading */
+  --container-*: initial; /* max-w-3xl тощо; нижче лишається лише --container-page */
 
   /* ── Пропорції картинок (стандартні aspect-* не скидаємо) ───────────── */
   --aspect-cover: 4 / 3; /* обкладинка роботи */
@@ -110,7 +110,6 @@
 
   /* ── Лише для сторінок (layout), не для компонентів ─────────────────── */
   --container-page: 1296px; /* ширина контенту сторінки: max-w-page */
-  --container-reading: 34rem; /* ширина тексту кейса, близько 70 знаків у рядку: max-w-reading */
   --spacing-section: 96px; /* відстань між великими секціями: py-section, gap-section */
 
   --spacing-page-x: 72px; /* бічний відступ сторінки й шапки на широкому екрані (px-page-x), а також вертикальний відступ hero (py-page-x) */
