@@ -12,7 +12,7 @@ import { WorkGrid } from "./WorkGrid";
 
 /**
  * Сторінка одного кейсу: `/work/[slug]` і `/en/work/[slug]`. Назва з описом, обкладинка на всю
- * ширину, далі текст із картинками й праворуч картка з роллю, роком, тегами й посиланням на проєкт (до 1024 картка перед текстом) й унизу «Інші роботи». Чернетка чи неіснуюча адреса — 404 (чернетку видно лише в превʼю).
+ * ширину, далі текст із картинками й праворуч картка з роллю, роком, тегами й посиланням на проєкт (до 1024 картка перед текстом, від 1024 вона «липне» під шапкою, поки гортається текст) й унизу «Інші роботи». Чернетка чи неіснуюча адреса — 404 (чернетку видно лише в превʼю).
  */
 export async function CasePage({ slug, locale }: { slug: string; locale: Locale }) {
   const work = await getCase(slug, locale);
@@ -55,7 +55,7 @@ export async function CasePage({ slug, locale }: { slug: string; locale: Locale 
             </div>
             {/* До 1024 картка стоїть перед текстом, від 1024 праворуч від нього. */}
             <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-              <div data-reveal="item" className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6 lg:w-1/3 lg:shrink-0">
+              <div data-reveal="item" className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6 lg:sticky lg:top-section lg:w-1/3 lg:shrink-0">
               <dl className="flex flex-col gap-4">
                 {facts.map((fact, index) => (
                   <div key={fact.label} data-reveal="item" className="flex flex-col gap-2">
