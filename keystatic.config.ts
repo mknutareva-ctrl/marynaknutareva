@@ -146,6 +146,11 @@ export default config({
           description:
             "Optional. Full address of the live website or Figma prototype, if you are allowed to show it. Example: https://example.com.",
         }),
+        linkEn: fields.url({
+          label: "Project link (English)",
+          description:
+            "Optional. Fill in only if the English page must lead to a different address. If empty, “Project link” is used. Example: https://example.com/en.",
+        }),
         contentUk: fields.markdoc({
           label: "Case text (Ukrainian)",
           description:

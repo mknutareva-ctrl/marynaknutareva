@@ -76,7 +76,7 @@ async function toWork(slug: string, entry: Entry, locale: Locale, loadImage: Ima
     summary: en ? entry.summaryEn : entry.summaryUk,
     status: content[locale].work.statuses[entry.status],
     duration: en ? entry.durationEn : entry.durationUk,
-    link: entry.link,
+    link: (en && entry.linkEn) || entry.link,
     cover: await loadImage(entry.cover),
     coverAlt: en ? entry.coverAltEn : entry.coverAltUk,
     og: entry.og ? await loadImage(entry.og) : null,
