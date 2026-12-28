@@ -146,6 +146,7 @@
 
 - Метадані сторінок збирає `src/lib/metadata.ts`: `metadataBase` (адреса живого сайту), спільна картинка `public/og-default.jpg`, `pageMetadata`. Нова сторінка має свій `title` через `pageMetadata` (Next замінює `openGraph` з layout цілком, тому `openGraph` вручну не писати).
 - Картинка кейсу для шерингу — поле OG в адмінці; якщо порожнє, спільна.
+- `src/app/robots.ts` і `src/app/sitemap.ts` дають `/robots.txt` та `/sitemap.xml`. Кейси в карту потрапляють самі (лише опубліковані); нову сторінку додавай у список `pages` у `sitemap.ts`.
 
 ## Форма заявки
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { content, type Locale } from "./content";
 
 /** Адреса живого сайту: від неї Next будує повні адреси картинок для шерингу. */
-const siteUrl = "https://marynaknutareva.vercel.app";
+export const siteUrl = "https://marynaknutareva.vercel.app";
 
 const siteName = "Maryna Knutareva";
 const siteTitle = `${siteName} — UX/UI designer`;
