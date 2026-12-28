@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useId, type ComponentProps, type MouseEvent } from "react";
+import { scrollToCurrentHash } from "@/lib/same-hash";
 
 const base =
   "inline-flex items-center justify-center rounded-control font-sans transition duration-200 ease-out motion-reduce:transition-none " +
@@ -93,6 +94,7 @@ function ButtonLink({
       href={href}
       aria-label={rest["aria-label"]}
       className={classes}
+      onClick={scrollToCurrentHash}
       {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}
     >
       {children}

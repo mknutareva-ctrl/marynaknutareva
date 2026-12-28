@@ -22,7 +22,7 @@ const meta = {
 | \`href\` | адреса сторінки чи якоря (\`#cases\`) | немає: тоді це \`<button>\` |
 | \`newTab\` | \`true\`, \`false\` (лише з \`href\`) | \`false\` |
 
-З \`href\` кнопка стає посиланням з тим самим виглядом. З \`newTab\` посилання відкривається в новій вкладці (\`target="_blank"\`, \`rel="noopener noreferrer"\`): для зовнішніх адрес, як Telegram чи LinkedIn. Для посилання \`disabled\`, \`disabledReason\`, \`onClick\` і \`type\` не приймаються: TypeScript покаже помилку.
+З \`href\` кнопка стає посиланням з тим самим виглядом. Посилання на якір прокручує до розділу й повторно, коли адреса вже закінчується на той самий \`#…\`. З \`newTab\` посилання відкривається в новій вкладці (\`target="_blank"\`, \`rel="noopener noreferrer"\`): для зовнішніх адрес, як Telegram чи LinkedIn. Для посилання \`disabled\`, \`disabledReason\`, \`onClick\` і \`type\` не приймаються: TypeScript покаже помилку.
 
 Решта атрибутів \`<button>\` (\`type\`, \`onClick\`, \`aria-*\`) проходять як є.
 

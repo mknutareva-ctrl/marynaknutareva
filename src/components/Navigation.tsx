@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { scrollToCurrentHash } from "@/lib/same-hash";
 import { Button } from "./Button";
 
 export type NavigationItem = {
@@ -121,7 +122,10 @@ export function Navigation({
             <Link
               href={item.href}
               aria-current={item.href === pathname ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              onClick={(event) => {
+                setOpen(false);
+                scrollToCurrentHash(event);
+              }}
               className={`${link} ${item.href === pathname ? linkActive : linkDefault}`}
             >
               {item.label}
