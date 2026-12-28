@@ -154,13 +154,13 @@ export default config({
         contentUk: fields.markdoc({
           label: "Case text (Ukrainian)",
           description:
-            "The task, your contribution and process, the solution. Add pictures as WebP. Example: «**Задача.** Створити сайт для продажу консультацій».",
+            "The task, your contribution and process, the solution. Add pictures as WebP. A caption is a short line without a full stop right under a picture. Example: «**Задача.** Створити сайт для продажу консультацій».",
           options: { image: workImagesUk },
         }),
         contentEn: fields.markdoc({
           label: "Case text (English)",
           description:
-            "The same text in English. Add pictures as WebP; you can use the same files as in the Ukrainian text. Example: “**Task.** Create a website for selling consultations.”",
+            "The same text in English. Add pictures as WebP; you can use the same files as in the Ukrainian text. A caption is a short line without a full stop right under a picture. Example: “**Task.** Create a website for selling consultations.”",
           options: { image: workImagesEn },
         }),
         cover: fields.image({

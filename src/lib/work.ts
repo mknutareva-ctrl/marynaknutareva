@@ -153,7 +153,30 @@ export async function buildWork(
 
   // Дерево з класів Markdoc → прості об'єкти, щоб їх можна було покласти в кеш.
   const body = JSON.parse(JSON.stringify(Markdoc.transform(node, markdocConfig))) as RenderableTreeNode;
+  markCaptions(body);
   return { ...(await toWork(slug, entry, locale, loadImage)), body };
+}
+
+/** Найдовший підпис під картинкою, знаків. */
+const CAPTION_MAX = 100;
+
+/**
+ * Підпис — короткий абзац простим текстом без розділового знака в кінці, що стоїть одразу після
+ * картинки. Окремої позначки для нього в редакторі немає.
+ */
+function markCaptions(body: RenderableTreeNode) {
+  // Без обгортки <article> (див. `document` у конфігу) дерево є списком блоків.
+  const blocks = (Array.isArray(body) ? body : []) as unknown as { name?: string; children?: unknown[] }[];
+  let afterImage = false;
+  for (const block of blocks) {
+    const children = block?.name === "CaseParagraph" ? (block.children ?? []) : [];
+    const isImage =
+      children.some((child) => (child as { name?: string })?.name === "CaseImage") &&
+      children.every((child) => (child as { name?: string })?.name === "CaseImage" || String(child).trim() === "");
+    const text = children.every((child) => typeof child === "string") ? children.join("").trim() : "";
+    if (afterImage && text && text.length <= CAPTION_MAX && !/[.!?:;…]$/.test(text)) block.name = "CaseCaption";
+    afterImage = isImage;
+  }
 }
 
 /**

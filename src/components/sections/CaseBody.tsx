@@ -7,6 +7,8 @@ type Children = { children?: React.ReactNode };
 
 const components = {
   CaseParagraph: ({ children }: Children) => <p data-reveal="item" className="text-body">{children}</p>,
+  // Підпис під картинкою (визначає `markCaptions` у `src/lib/work.ts`); `-mt-4` притискає його до картинки.
+  CaseCaption: ({ children }: Children) => <p data-reveal="item" className="-mt-4 text-caption text-ink-muted">{children}</p>,
   CaseHeading: ({ children }: Children) => <h2 data-reveal="title" className="text-heading">{children}</h2>,
   CaseSubheading: ({ children }: Children) => <h3 data-reveal="title" className="text-title">{children}</h3>,
   CaseList: ({ children }: Children) => <ul data-reveal="item" className="list-disc pl-6 text-body">{children}</ul>,
