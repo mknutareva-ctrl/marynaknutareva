@@ -1,0 +1,61 @@
+A bilingual portfolio website. I defined the structure and the copy, and Claude Code, following my instructions, built a Storybook with all the tokens and the site’s code.
+
+### Task and constraints
+
+As a UX/UI designer, I needed a portfolio website where clients could see my projects and get in touch. The site is meant for Ukrainian and international clients. There were no constraints in the task, and I made all the decisions myself.
+
+My role: I defined the structure and wrote the copy, and Claude Code, following my instructions, built a Storybook with tokens and the site’s code. I made the concept of the first screen in Figma, and the design of the following pages was built on the tokens from Storybook.
+
+---
+
+### Decisions I made
+
+**The positioning relies only on what I actually did.** At first I wanted to write that I look for trust barriers. But I did not notice any in my projects, and I did not test the solutions. So the sentence on the first screen describes the steps I went through: from competitor research and wireframes to UI and handoff to development.
+
+**Only what is confirmed, in the cases and on the home page.** I mark projects that are still in progress or educational as “in development” or “learning project”.
+
+**Two languages: Ukrainian and English.** My clients are both Ukrainian and international, so the site is available in both languages.
+
+---
+
+### Tools
+
+- **claude.ai**: the site plan and its questions in the first week.
+- **Figma**: the concept of the first screen.
+- **Claude Code**: the site’s code.
+
+### Prompts: before and after
+
+**Prompt 1: the “work card” component (Claude Code)**
+
+*Before. My prompt, translated from Ukrainian:*
+
+> Make a “work card” component: cover, title, short description. Use only tokens from @theme, spacing only from the steps 8, 12, 16, 24, 32 px. Corners: rounded-card. The cover uses the aspect-cover ratio, with no height in square brackets. Put an example image in the assets folder and import it in code (not from public). If you take an image from Figma, download it right away and check its real file format. The card is clickable, so states: default, hover, focus (a visible outline for the keyboard, contrast at least 3:1). Right away create ONE Storybook story with Controls and docs, with the same structure as the button’s. Title in Latin: Components/WorkCard. At the end check that there are no classes outside @theme, no hex values and no values in square brackets.
+
+*What came out:* visually it was not what I wanted.
+
+*What I changed:* in the next prompt I added a screenshot of the card mockup prepared in Figma and asked it to follow it.
+
+**Prompt 2: scroll animation (Claude Code)**
+
+*Before. My prompt, translated from Ukrainian:*
+
+> Make every screen of every page move on scroll, not just the section as a whole block. Section headings appear word by word, lines draw from left to right, list rows and cards come in one after another, photos reveal and move slightly with the scroll. Each appearance lasts 500–800 ms and should be clearly noticeable. Each element appears once. Then check: scroll the page, go to another one, come back. Everything must be visible.
+
+*What came out:* the animation worked on all pages, but a case page opened scrolled to the bottom.
+
+*Next prompt:*
+
+> When a single work page opens, it opens scrolled to the bottom, fix it.
+
+*After:* pages open at the top, and “back” returns to the previous position.
+
+---
+
+### Final design
+
+The site consists of the home page, the “Works” page, individual cases, “About me” and “Contacts”. The home page has a first screen with two buttons, works, a “Services” block, a short intro about me and a contact form.
+
+### What I took away
+
+Claude Code did the task more precisely when I gave concrete rules, and when the result did not visually match my idea, a mockup from Figma helped.
